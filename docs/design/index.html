@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private Document Assistant – UI Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#07072b; --navy-active:#1d1f44; --navy-text:#c4c6dc;
+  --blue:#0a14f0; --blue-soft:#e8e9ff;
+  --bg:#f4f5f8; --panel:#fff; --panel-head:#f9fafc;
+  --line:#e6e8ee; --text:#14162b; --muted:#6b7089;
+  --green:#12805c; --green-bg:#e3f6ee; --amber:#9a6200; --amber-bg:#fdf1d9; --red:#b42318; --red-bg:#fde8e6;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;display:flex;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* Sidebar */
+.sidebar{width:240px;background:var(--navy);color:var(--navy-text);padding:20px 12px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 24px;color:#fff;font-weight:700;font-size:15px}
+.brand i{width:26px;height:26px;border-radius:8px;background:var(--blue);display:grid;place-items:center;font-style:normal;font-size:13px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;background:none;border:0;color:inherit;padding:10px 12px;border-radius:8px;text-align:left;font-size:13px;font-weight:500}
+.nav button:hover{background:rgba(255,255,255,.06)}
+.nav button.active{background:var(--navy-active);color:#fff}
+.nav svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sidebar .who{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px;border-top:1px solid rgba(255,255,255,.1);font-size:12px}
+.sidebar .who b{display:block;color:#fff;font-weight:600}
+
+/* Main */
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{height:64px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 28px}
+.search{flex:1;max-width:420px;display:flex;align-items:center;gap:10px;color:var(--muted)}
+.search input{border:0;outline:0;background:none;width:100%;color:var(--text)}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#f2b27a,#c9774a);display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px;margin-left:auto}
+.content{flex:1;overflow:auto;padding:28px}
+.page{display:none;max-width:1000px;margin:0 auto}
+.page.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.card-head{background:var(--panel-head);border-bottom:1px solid var(--line);padding:14px 20px;font-weight:600;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.card-body{padding:20px}
+h1{font-size:20px;font-weight:700;margin-bottom:4px}
+.sub{color:var(--muted);margin-bottom:20px}
+
+/* Table */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--muted);padding:12px 20px;border-bottom:1px solid var(--line)}
+td{padding:14px 20px;border-bottom:1px solid var(--line);font-size:13px}
+tr:last-child td{border-bottom:0}
+.fname{font-weight:600;display:flex;align-items:center;gap:10px}
+.ext{font-size:10px;font-weight:700;padding:3px 6px;border-radius:4px;background:var(--blue-soft);color:var(--blue)}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.b-done{background:var(--green-bg);color:var(--green)}
+.b-proc{background:var(--amber-bg);color:var(--amber)}
+.b-fail{background:var(--red-bg);color:var(--red)}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.pager{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-top:1px solid var(--line);background:var(--panel-head);color:var(--muted);font-size:13px}
+.pager div{display:flex;gap:6px}
+.pager button{min-width:32px;height:32px;border:1px solid var(--line);background:#fff;border-radius:6px}
+.pager button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pager button:disabled{opacity:.4;cursor:default}
+.btn{background:var(--blue);color:#fff;border:0;padding:9px 16px;border-radius:8px;font-weight:600}
+.btn.ghost{background:#fff;color:var(--text);border:1px solid var(--line)}
+.dropzone{border:1.5px dashed #c9ccd9;border-radius:10px;background:#f1f2f6;padding:22px;text-align:center;margin-bottom:20px}
+.dropzone b{display:block;margin-bottom:4px}
+.dropzone span{color:var(--muted);font-size:12px}
+
+
+/* Document cards */
+.dcard{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px rgba(7,7,43,.06);overflow:hidden;margin-bottom:14px;transition:box-shadow .15s}
+.dcard.ready{cursor:pointer}
+.dcard.ready:hover{box-shadow:0 4px 14px rgba(7,7,43,.12)}
+.dcard.ready:focus-visible{outline-offset:2px}
+.d-top{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.fi{position:relative;width:40px;height:52px;flex-shrink:0;background:#ff1f0d;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;border-radius:5px;clip-path:polygon(0 0,66% 0,100% 28%,100% 100%,0 100%)}
+.fi::before{content:"";position:absolute;top:0;right:0;width:34%;height:28%;background:rgba(255,255,255,.4)}
+.fi.docx{background:#2b6cf0}.fi.txt{background:#6b7089}
+.d-info{flex:1;min-width:0}
+.d-name{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-meta{color:var(--muted);font-size:13px;margin-top:2px;display:flex;align-items:center;gap:8px}
+.dot{width:4px;height:4px;border-radius:50%;background:#c9ccd9}
+.d-act{display:flex;gap:8px;flex-shrink:0}
+.pill{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 16px;font-weight:500}
+.pill.view{color:#2a1fd6}
+.pill.red{background:#ef4136;border-color:#ef4136;color:#fff}
+.d-foot{display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:13px;font-weight:500}
+.ic{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;flex-shrink:0}
+.f-ok{background:#ecfbf2;color:#12905f}.f-ok .ic{background:#12905f}
+.f-proc{background:var(--amber-bg);color:var(--amber)}.f-proc .ic{background:var(--amber)}
+.f-err{background:#fff0ef;color:#d92d20}.f-err .ic{background:#d92d20}
+.pager{border:1px solid var(--line);border-radius:10px;background:#fff}
+
+.dropzone.drag{border-color:var(--blue);background:var(--blue-soft)}
+.fi.doc{background:#2b6cf0}
+.f-up{background:var(--blue-soft);color:var(--blue)}.f-up .ic{background:var(--blue)}
+.bar{flex:1;height:6px;border-radius:99px;background:#cfd2f8;overflow:hidden;margin-left:6px}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .2s}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;max-width:90%;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:70}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:var(--red)}.toast.ok{background:var(--green)}
+
+.modal{position:fixed;inset:0;background:rgba(7,7,43,.5);display:grid;place-items:center;padding:24px;z-index:40}
+.modal[hidden]{display:none}
+.m-box{background:#fff;border-radius:12px;width:min(900px,100%);height:min(80vh,720px);display:flex;flex-direction:column;overflow:hidden}
+.m-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line)}
+.m-head b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-body{flex:1;overflow:auto;background:var(--panel-head)}
+.m-body iframe{width:100%;height:100%;border:0;background:#fff}
+.m-body pre{padding:20px;white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace}
+.m-note{padding:48px 24px;text-align:center;color:var(--muted);line-height:1.6}
+.m-note a{display:inline-block;margin-top:14px;color:var(--blue);font-weight:600}
+
+/* Auth */
+.auth{position:fixed;inset:0;z-index:60;background:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.auth[hidden]{display:none}
+.auth-side{background:var(--navy);color:var(--navy-text);padding:32px 48px;display:flex;flex-direction:column;justify-content:space-between}
+.auth-side h2{color:#fff;font-size:30px;line-height:1.25;font-weight:700;max-width:420px;margin-bottom:14px}
+.auth-side p{max-width:380px;line-height:1.6}
+.auth-main{display:grid;place-items:center;padding:32px;overflow:auto}
+.auth-box{width:100%;max-width:380px}
+.auth-box h1{font-size:24px}
+.auth-box section[hidden]{display:none}
+.btn.full{width:100%;padding:11px 16px;margin-bottom:10px}
+.btn.ghost:hover{background:var(--panel-head)}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:14px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.g{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);font-size:11px;margin-right:8px}
+.link{background:none;border:0;padding:0;color:var(--blue);font-weight:600}
+.link:hover{text-decoration:underline}
+.switch{text-align:center;color:var(--muted);margin-top:16px;font-size:13px}
+.otp{text-align:center;font-size:22px;letter-spacing:.4em;font-weight:600}
+.forgot{align-self:flex-end;font-size:12px}
+.who .link{color:#fff;font-size:12px;margin-left:auto}
+.who span{display:block}
+@media(max-width:900px){.auth{grid-template-columns:1fr}.auth-side{display:none}}
+
+.resizer{position:absolute;left:-5px;top:0;width:10px;height:100%;cursor:col-resize;z-index:2;touch-action:none}
+.resizer::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:transparent;transition:background .15s}
+.resizer:hover::after,.resizer.drag::after,.resizer:focus-visible::after{background:var(--blue)}
+.resizer:focus-visible{outline:0}
+
+/* Profile form */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-weight:600;font-size:13px}
+.field input{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
+.field input[readonly]{background:var(--panel-head);color:var(--muted)}
+.hint{font-size:12px;color:var(--muted)}
+.msg{font-size:13px;margin-top:10px;min-height:18px}
+.msg.ok{color:var(--green)} .msg.err{color:var(--red)}
+
+/* Chat drawer */
+.scrim{position:fixed;inset:0;background:rgba(7,7,43,.35);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:var(--chat-w,400px);max-width:100%;background:#fff;border-left:1px solid var(--line);box-shadow:-12px 0 32px rgba(7,7,43,.12);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .28s ease}
+.drawer.open{transform:none}
+.d-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.d-head div{flex:1;min-width:0}
+.d-head b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-head small{color:var(--muted)}
+.close{width:32px;height:32px;border:0;background:none;border-radius:8px;font-size:20px;line-height:1;color:var(--muted)}
+.close:hover{background:var(--bg);color:var(--text)}
+.msgs{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--panel-head)}
+.m{max-width:85%;padding:10px 14px;border-radius:12px;line-height:1.5;font-size:13px}
+.m.bot{background:#fff;border:1px solid var(--line);align-self:flex-start}
+.m.me{background:var(--blue);color:#fff;align-self:flex-end}
+.m small{display:block;margin-top:6px;color:var(--muted);font-size:11px}
+.composer{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--line)}
+.composer input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+
+@media(max-width:760px){
+  .sidebar{width:64px;padding:16px 8px}
+  .sidebar .lbl,.sidebar .who,.brand span{display:none}
+  .nav button{justify-content:center}
+  .grid{grid-template-columns:1fr}
+  .col-hide{display:none}
+}
+@media(prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="auth" id="auth">
+  <div class="auth-side">
+    <div class="brand"><i>D</i><span>Doc Assistant</span></div>
+    <div>
+      <h2>Ask questions about your own documents.</h2>
+      <p>Upload a file, wait for it to be processed, then chat with it. Your documents stay private to your account.</p>
+    </div>
+  </div>
+  <div class="auth-main"><div class="auth-box">
+
+    <section id="v-login">
+      <h1>Sign in</h1>
+      <p class="sub">Welcome back. Enter your details to continue.</p>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="email"></div>
+        <div class="field"><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password"><button type="button" class="link forgot" data-auth="forgot">Forgot password?</button></div>
+        <button class="btn full">Sign in</button>
+        <p class="msg err" id="loginMsg" role="alert"></p>
+      </form>
+      <div class="or"><span>or</span></div>
+      <button class="btn ghost full" id="googleBtn"><b class="g">G</b>Continue with Google</button>
+      <button class="btn ghost full" id="demoBtn">Use demo account</button>
+      <p class="switch">New here? <button class="link" data-auth="register">Create an account</button></p>
+    </section>
+
+    <section id="v-register" hidden>
+      <h1>Create your account</h1>
+      <p class="sub">It takes less than a minute.</p>
+      <form id="regForm" novalidate>
+        <div class="field"><label for="rUser">Username</label><input id="rUser" autocomplete="username"></div>
+        <div class="field"><label for="rEmail">Email</label><input id="rEmail" type="email" autocomplete="email"></div>
+        <div class="field"><label for="rPass">Password</label><input id="rPass" type="password" autocomplete="new-password"><span class="hint">At least 8 characters.</span></div>
+        <div class="field"><label for="rConf">Confirm password</label><input id="rConf" type="password" autocomplete="new-password"></div>
+        <button class="btn full">Create account</button>
+        <p class="msg err" id="regMsg" role="alert"></p>
+      </form>
+      <p class="switch">Already have an account? <button class="link" data-auth="login">Sign in</button></p>
+    </section>
+
+    <section id="v-verify" hidden>
+      <h1>Check your email</h1>
+      <p class="sub">We sent a 6-digit code to <b id="vEmail"></b>.</p>
+      <form id="verifyForm" novalidate>
+        <div class="field"><label for="vCode">Verification code</label><input id="vCode" class="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000"></div>
+        <button class="btn full">Verify email</button>
+        <p class="msg err" id="verifyMsg" role="alert"></p>
+      </form>
+      <p class="switch"><span id="timer"></span> <button class="link" id="resend">Send a new code</button></p>
+      <p class="switch"><button class="link" data-auth="register">Back</button></p>
+    </section>
+
+    <section id="v-forgot" hidden>
+      <h1>Reset your password</h1>
+      <p class="sub">Enter your email and we will send you a 6-digit code.</p>
+      <form id="forgotForm" novalidate>
+        <div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email"></div>
+        <button class="btn full">Send reset code</button>
+        <p class="msg err" id="forgotMsg" role="alert"></p>
+      </form>
+      <p class="switch"><button class="link" data-auth="login">Back to sign in</button></p>
+    </section>
+
+    <section id="v-reset" hidden>
+      <h1>Choose a new password</h1>
+      <p class="sub">Enter the code we sent to <b id="fSent"></b>, then your new password.</p>
+      <form id="resetForm" novalidate>
+        <div class="field"><label for="cCode">Reset code</label><input id="cCode" class="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000"></div>
+        <div class="field"><label for="cPass">New password</label><input id="cPass" type="password" autocomplete="new-password"><span class="hint">At least 8 characters.</span></div>
+        <div class="field"><label for="cConf">Confirm new password</label><input id="cConf" type="password" autocomplete="new-password"></div>
+        <button class="btn full">Reset password</button>
+        <p class="msg err" id="resetMsg" role="alert"></p>
+      </form>
+      <p class="switch"><span id="rTimer"></span> <button class="link" id="rResend">Send a new code</button></p>
+      <p class="switch"><button class="link" data-auth="forgot">Back</button></p>
+    </section>
+
+  </div></div>
+</div>
+
+<aside class="sidebar">
+  <div class="brand"><i>D</i><span>Doc Assistant</span></div>
+  <nav class="nav" aria-label="Main">
+    <button data-page="docs" class="active"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="lbl">Documents</span></button>
+    <button data-page="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="lbl">Profile</span></button>
+  </nav>
+  <div class="who"><div><b id="sideName"></b><span id="sideEmail"></span></div><button class="link signout">Sign out</button></div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="globalSearch" placeholder="Search documents" aria-label="Search documents">
+    </label>
+    <div class="avatar" id="topAvatar"></div>
+  </header>
+
+  <div class="content">
+    <!-- Documents -->
+    <section class="page active" id="page-docs">
+      <h1>Documents</h1>
+      <p class="sub">Select a completed document to ask questions about it.</p>
+      <div class="dropzone" id="drop"><b>Upload a document</b><span>Drag and drop, or select a file. PDF, DOC, DOCX or TXT, up to 5 MB.</span><br><br><button class="btn" id="uploadBtn">Upload</button><input type="file" id="file" accept=".pdf,.doc,.docx,.txt" hidden></div>
+      <div id="rows"></div>
+      <div class="pager"><span id="count"></span><div id="pages"></div></div>
+    </section>
+
+    <!-- Profile -->
+    <section class="page" id="page-profile">
+      <h1>Profile</h1>
+      <p class="sub">Manage your account details.</p>
+      <div class="card">
+        <div class="card-head">Account<button class="btn ghost signout">Sign out</button></div>
+        <div class="card-body grid">
+          <div class="field"><label for="email">Email</label><input id="email" readonly><span class="hint">Email can't be changed.</span></div>
+          <div class="field"><label for="username">Username</label><input id="username"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">Change password</div>
+        <div class="card-body">
+          <div class="grid">
+            <div class="field"><label for="cur">Current password</label><input id="cur" type="password"></div>
+            <div></div>
+            <div class="field"><label for="np">New password</label><input id="np" type="password"><span class="hint">At least 8 characters.</span></div>
+            <div class="field"><label for="cp">Confirm new password</label><input id="cp" type="password"></div>
+          </div>
+          <button class="btn" id="savePw">Update password</button>
+          <p class="msg" id="pwMsg" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="m-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-head"><b id="mTitle"></b><button class="close" id="mClose" aria-label="Close preview">&times;</button></div>
+    <div class="m-body" id="mBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- Chat drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Document chat">
+  <div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-label="Resize chat. Use left and right arrow keys." tabindex="0" title="Drag to resize. Double-click to reset."></div>
+  <div class="d-head">
+    <div><b id="dTitle">Document</b><small>Answers come from this document only</small></div>
+    <button class="close" id="closeChat" aria-label="Close chat">&times;</button>
+  </div>
+  <div class="msgs" id="msgs"></div>
+  <form class="composer" id="composer">
+    <input id="q" placeholder="Ask about this document" autocomplete="off" aria-label="Your question">
+    <button class="btn">Send</button>
+  </form>
+</aside>
+
+<script>
+let nid = 1;
+const mk = (name,ext,date,size,st) => ({id:nid++,name,ext,date,size,st,pct:0});
+const docs = [
+  mk("Vendor management policy.pdf","pdf","12 Nov 2026","2.1 MB","COMPLETED"),
+  mk("Asset disposal procedure.docx","docx","10 Nov 2026","840 KB","COMPLETED"),
+  mk("Data transmission standard.pdf","pdf","09 Nov 2026","3.4 MB","COMPLETED"),
+  mk("Whistleblower channel guide.docx","docx","07 Nov 2026","1.2 MB","COMPLETED"),
+  mk("Incident response plan.pdf","pdf","05 Nov 2026","4.6 MB","COMPLETED"),
+  mk("Access review notes.txt","txt","03 Nov 2026","42 KB","FAILED"),
+  mk("Backup and recovery policy.pdf","pdf","01 Nov 2026","2.9 MB","COMPLETED"),
+  mk("Employee handbook.docx","docx","28 Oct 2026","3.8 MB","COMPLETED"),
+  mk("Risk register.pdf","pdf","25 Oct 2026","1.7 MB","COMPLETED"),
+  mk("Security awareness training.pdf","pdf","22 Oct 2026","2.2 MB","COMPLETED"),
+  mk("Change management policy.docx","docx","18 Oct 2026","960 KB","COMPLETED"),
+  mk("Audit findings Q3.pdf","pdf","14 Oct 2026","4.1 MB","COMPLETED")
+];
+const PAGE_SIZE = 5, MAX_BYTES = 5 * 1024 * 1024;
+const BUSY_MSG = "Another document is currently being processed. Please wait for it to complete.";
+let page = 1, term = "", replaceId = null;
+const $ = s => document.querySelector(s);
+const types = {pdf:"PDF document",doc:"Word document",docx:"Word document",txt:"Text file"};
+
+function render(){
+  const list = docs.filter(d => d.name.toLowerCase().includes(term));
+  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  page = Math.min(page, pages);
+  const slice = list.slice((page-1)*PAGE_SIZE, page*PAGE_SIZE);
+  $("#rows").innerHTML = slice.length ? slice.map(d => {
+    const ready = d.st === "COMPLETED", n = Math.round(d.pct);
+    const foot = {
+      UPLOADING:['f-up','&uarr;',`Uploading ${n}%<div class="bar"><i style="width:${n}%"></i></div>`],
+      COMPLETED:['f-ok','&#10003;','Processed. Select to ask questions.'],
+      PROCESSING:['f-proc','&hellip;','Processing. You can keep using the app.'],
+      FAILED:['f-err','!','Processing stopped. Replace the file or try again.']
+    }[d.st];
+    const act = {
+      UPLOADING:`<button class="pill" data-act="cancel" data-id="${d.id}">Cancel</button>`,
+      COMPLETED:`<button class="pill view" data-act="view" data-id="${d.id}">View file</button>`,
+      PROCESSING:'',
+      FAILED:`<button class="pill" data-act="replace" data-id="${d.id}">Replace</button><button class="pill red" data-act="retry" data-id="${d.id}">&#8635; Retry</button>`
+    }[d.st];
+    return `<div class="dcard ${ready?'ready':''}" ${ready?`tabindex="0" data-name="${d.name}"`:''}>
+      <div class="d-top"><div class="fi ${d.ext}">${d.ext.toUpperCase()}</div>
+        <div class="d-info"><div class="d-name">${d.name}</div>
+          <div class="d-meta">${d.size}<i class="dot"></i>${types[d.ext]}</div></div>
+        <div class="d-act">${act}</div></div>
+      <div class="d-foot ${foot[0]}"><span class="ic">${foot[1]}</span>${foot[2]}</div></div>`;
+  }).join("") : `<div class="empty">No documents match "${term}".</div>`;
+  const from = list.length ? (page-1)*PAGE_SIZE+1 : 0;
+  $("#count").textContent = `Showing ${from}–${(page-1)*PAGE_SIZE+slice.length} of ${list.length}`;
+  let b = `<button ${page===1?'disabled':''} data-p="${page-1}" aria-label="Previous page">&lsaquo;</button>`;
+  for(let i=1;i<=pages;i++) b += `<button class="${i===page?'on':''}" data-p="${i}">${i}</button>`;
+  b += `<button ${page===pages?'disabled':''} data-p="${page+1}" aria-label="Next page">&rsaquo;</button>`;
+  $("#pages").innerHTML = b;
+}
+
+/* Toast */
+let toastTimer;
+function toast(msg, kind=""){
+  const t = $("#toast"); t.textContent = msg; t.className = "toast show " + kind;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = "toast", 4000);
+}
+
+/* File preview */
+let objUrl = null;
+function note(text, link){
+  const n = document.createElement("div"); n.className = "m-note"; n.textContent = text;
+  if(link){ const a = document.createElement("a"); a.href = link.href; a.download = link.name; a.textContent = "Download file"; n.appendChild(document.createElement("br")); n.appendChild(a); }
+  $("#mBody").appendChild(n);
+}
+function viewFile(d){
+  $("#mTitle").textContent = d.name;
+  $("#mBody").innerHTML = "";
+  if(objUrl){ URL.revokeObjectURL(objUrl); objUrl = null; }
+  if(d.file){
+    objUrl = URL.createObjectURL(d.file);
+    if(d.ext === "pdf"){ const f = document.createElement("iframe"); f.src = objUrl; f.title = d.name; $("#mBody").appendChild(f); }
+    else if(d.ext === "txt"){ const pre = document.createElement("pre"); $("#mBody").appendChild(pre); d.file.text().then(t => pre.textContent = t); }
+    else note("Word files can't be previewed in the browser.", {href:objUrl, name:d.name});
+  } else {
+    /* Real app: GET /documents/:id/url returns a short-lived signed Supabase URL to show here */
+    note("This is a sample document, so there is no file to show. Upload a PDF or TXT file to see a real preview.");
+  }
+  $("#modal").hidden = false; $("#mClose").focus();
+}
+function closeFile(){ $("#modal").hidden = true; $("#mBody").innerHTML = ""; }
+$("#mClose").onclick = closeFile;
+$("#modal").onclick = e => { if(e.target.id === "modal") closeFile(); };
+
+/* Upload */
+const busy = () => docs.some(d => d.st === "UPLOADING" || d.st === "PROCESSING");
+const fmtSize = b => b < 1048576 ? Math.max(1, Math.round(b/1024)) + " KB" : (b/1048576).toFixed(1) + " MB";
+function finish(d){ d.st = "COMPLETED"; render(); toast(`"${d.name}" is ready. Select it to ask questions.`, "ok"); }
+
+function startUpload(file){
+  const ext = file.name.split(".").pop().toLowerCase();
+  if(!types[ext]) return toast("Only PDF, DOC, DOCX and TXT files are allowed.", "err");
+  if(file.size >= MAX_BYTES) return toast("File must be smaller than 5 MB.", "err");
+  if(busy()) return toast(BUSY_MSG, "err");
+  if(replaceId){ const i = docs.findIndex(d => d.id === replaceId); if(i > -1) docs.splice(i, 1); replaceId = null; }
+  const today = new Date().toLocaleDateString("en-GB", {day:"2-digit", month:"short", year:"numeric"});
+  const d = mk(file.name, ext, today, fmtSize(file.size), "UPLOADING"); d.file = file;
+  docs.unshift(d); term = ""; $("#globalSearch").value = ""; page = 1; showPage("docs"); render();
+  /* Real app:
+     1. POST /documents/request-upload { filename, mimeType, size }  ->  { signedUrl, documentId }
+     2. PUT the file to signedUrl with XMLHttpRequest and set d.pct from xhr.upload.onprogress
+     3. The edge function processes the file; poll GET /documents/:id until status is COMPLETED or FAILED */
+  d.timer = setInterval(() => {
+    d.pct = Math.min(100, d.pct + 8 + Math.random() * 10);
+    if(d.pct >= 100){ clearInterval(d.timer); d.st = "PROCESSING"; setTimeout(() => finish(d), 3500); }
+    render();
+  }, 250);
+}
+
+$("#uploadBtn").onclick = () => { replaceId = null; $("#file").click(); };
+$("#file").onchange = e => { const f = e.target.files[0]; if(f) startUpload(f); e.target.value = ""; };
+const drop = $("#drop");
+["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("drag"); }));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("drag"); }));
+drop.addEventListener("drop", e => { replaceId = null; const f = e.dataTransfer.files[0]; if(f) startUpload(f); });
+
+$("#pages").onclick = e => { const p = e.target.closest("button")?.dataset.p; if(p){ page=+p; render(); } };
+$("#globalSearch").oninput = e => { term = e.target.value.trim().toLowerCase(); page = 1; showPage("docs"); render(); };
+
+function showPage(name){
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-"+name));
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.page === name));
+}
+document.querySelectorAll(".nav button").forEach(b => b.onclick = () => showPage(b.dataset.page));
+
+/* Chat */
+const msgs = $("#msgs");
+function add(text, who, src){
+  const d = document.createElement("div");
+  d.className = "m " + who;
+  d.textContent = text;
+  if(src){ const s = document.createElement("small"); s.textContent = src; d.appendChild(s); }
+  msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+}
+function openChat(name){
+  $("#dTitle").textContent = name;
+  msgs.innerHTML = "";
+  add(`Ask me anything about "${name}".`, "bot");
+  $("#drawer").classList.add("open"); $("#scrim").classList.add("open");
+  $("#drawer").setAttribute("aria-hidden","false");
+  setTimeout(() => $("#q").focus(), 280);
+}
+function closeChat(){
+  $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open");
+  $("#drawer").setAttribute("aria-hidden","true");
+}
+$("#rows").onclick = e => {
+  const btn = e.target.closest("button");
+  if(btn){
+    const d = docs.find(x => x.id === +btn.dataset.id), act = btn.dataset.act;
+    if(act === "cancel"){ clearInterval(d.timer); docs.splice(docs.indexOf(d), 1); render(); }
+    else if(act === "replace"){ replaceId = d.id; $("#file").click(); }
+    else if(act === "retry"){
+      if(busy()) return toast(BUSY_MSG, "err");
+      d.st = "PROCESSING"; render(); setTimeout(() => finish(d), 3500);
+    }
+    else if(act === "view") viewFile(d);
+    return;
+  }
+  const r = e.target.closest(".dcard.ready"); if(r) openChat(r.dataset.name);
+};
+$("#rows").onkeydown = e => { if(e.key==="Enter" && !e.target.closest("button")){ const r = e.target.closest(".dcard.ready"); if(r) openChat(r.dataset.name); } };
+$("#closeChat").onclick = closeChat; $("#scrim").onclick = closeChat;
+document.addEventListener("keydown", e => { if(e.key==="Escape"){ if(!$("#modal").hidden) closeFile(); else closeChat(); } });
+$("#composer").onsubmit = e => {
+  e.preventDefault();
+  const v = $("#q").value.trim(); if(!v) return;
+  add(v, "me"); $("#q").value = "";
+  setTimeout(() => add("This is a sample answer. In the real app, it is generated from the most relevant parts of this document.", "bot", "Source: page 3"), 600);
+};
+
+/* Chat width: 400px minimum, user can drag the left edge to make it wider */
+const CHAT_MIN = 400, CHAT_SPACE = 80;
+const chatMax = () => Math.max(CHAT_MIN, window.innerWidth - CHAT_SPACE);
+function setChatWidth(w, save = true){
+  w = Math.round(Math.min(chatMax(), Math.max(CHAT_MIN, w)));
+  document.documentElement.style.setProperty("--chat-w", w + "px");
+  $("#resizer").setAttribute("aria-valuenow", w);
+  if(save){ try{ localStorage.setItem("chatW", w); }catch(_){} }
+  return w;
+}
+const chatWidth = () => $("#drawer").getBoundingClientRect().width;
+try{ const saved = +localStorage.getItem("chatW"); if(saved) setChatWidth(saved, false); }catch(_){}
+const rz = $("#resizer");
+rz.onpointerdown = e => {
+  e.preventDefault(); rz.classList.add("drag"); document.body.style.userSelect = "none";
+  rz.setPointerCapture && rz.setPointerCapture(e.pointerId);
+};
+rz.onpointermove = e => { if(rz.classList.contains("drag")) setChatWidth(window.innerWidth - e.clientX, false); };
+rz.onpointerup = e => {
+  rz.classList.remove("drag"); document.body.style.userSelect = "";
+  setChatWidth(window.innerWidth - e.clientX);
+};
+rz.ondblclick = () => setChatWidth(CHAT_MIN);
+rz.onkeydown = e => {
+  if(e.key === "ArrowLeft"){ e.preventDefault(); setChatWidth(chatWidth() + 40); }
+  if(e.key === "ArrowRight"){ e.preventDefault(); setChatWidth(chatWidth() - 40); }
+  if(e.key === "Home"){ e.preventDefault(); setChatWidth(CHAT_MIN); }
+};
+window.addEventListener("resize", () => { const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--chat-w")); if(cur) setChatWidth(cur, false); });
+
+/* Profile */
+$("#username").oninput = e => $("#sideName").textContent = e.target.value || "user";
+$("#savePw").onclick = () => {
+  const m = $("#pwMsg"), cur = $("#cur").value, np = $("#np").value, cp = $("#cp").value;
+  m.className = "msg err";
+  if(!cur) m.textContent = "Enter your current password.";
+  else if(np.length < 8) m.textContent = "New password must be at least 8 characters.";
+  else if(np !== cp) m.textContent = "Passwords don't match.";
+  else { m.className = "msg ok"; m.textContent = "Password updated."; ["cur","np","cp"].forEach(i => $("#"+i).value = ""); }
+};
+/* Auth */
+const emailOk = v => /^\S+@\S+\.\S+$/.test(v);
+let pending = null, otpLeft = 0, otpTimer = null;
+function authView(v){
+  ["login","register","verify","forgot","reset"].forEach(x => $("#v-"+x).hidden = x !== v);
+  document.querySelectorAll(".auth .msg").forEach(m => m.textContent = "");
+  clearInterval(otpTimer);
+  if(v === "verify") startOtp(300, "#timer");
+  if(v === "reset") startOtp(900, "#rTimer");
+  const first = $("#v-"+v).querySelector("input"); if(first) first.focus();
+}
+function signIn(email, username){
+  username = username || email.split("@")[0];
+  $("#sideName").textContent = username; $("#sideEmail").textContent = email;
+  $("#email").value = email; $("#username").value = username;
+  $("#topAvatar").textContent = username.slice(0,2).toUpperCase();
+  $("#auth").hidden = true; showPage("docs");
+}
+function signOut(){
+  closeChat(); closeFile();
+  document.querySelectorAll(".auth input").forEach(i => i.value = "");
+  $("#auth").hidden = false; authView("login");
+}
+document.querySelectorAll("[data-auth]").forEach(b => b.onclick = () => authView(b.dataset.auth));
+document.querySelectorAll(".signout").forEach(b => b.onclick = signOut);
+
+/* Real app: POST /auth/login -> JWT */
+$("#loginForm").onsubmit = e => {
+  e.preventDefault();
+  const em = $("#lEmail").value.trim(), pw = $("#lPass").value, m = $("#loginMsg"); m.className = "msg err";
+  if(!emailOk(em)) m.textContent = "Enter a valid email address.";
+  else if(!pw) m.textContent = "Enter your password.";
+  else signIn(em);
+};
+/* Real app: Google OAuth redirect, GET /auth/google */
+$("#googleBtn").onclick = () => signIn("yao.ming@gmail.com", "yao.ming");
+/* Real app: log in as the seeded demo user from DEMO_USER_EMAIL / DEMO_USER_PASSWORD */
+$("#demoBtn").onclick = () => signIn("demo@assistant.local", "demo");
+
+/* Real app: POST /auth/register, then POST /auth/verify-otp (code lives in Redis for 5 minutes) */
+$("#regForm").onsubmit = e => {
+  e.preventDefault();
+  const u = $("#rUser").value.trim(), em = $("#rEmail").value.trim(), pw = $("#rPass").value, m = $("#regMsg");
+  if(u.length < 3) m.textContent = "Username must be at least 3 characters.";
+  else if(!emailOk(em)) m.textContent = "Enter a valid email address.";
+  else if(pw.length < 8) m.textContent = "Password must be at least 8 characters.";
+  else if(pw !== $("#rConf").value) m.textContent = "Passwords don't match.";
+  else { pending = {email:em, username:u}; $("#vEmail").textContent = em; authView("verify"); }
+};
+function startOtp(seconds, el){
+  otpLeft = seconds;
+  const tick = () => {
+    $(el).textContent = otpLeft > 0 ? `Code expires in ${Math.floor(otpLeft/60)}:${String(otpLeft%60).padStart(2,"0")}.` : "Code expired.";
+    if(otpLeft-- <= 0) clearInterval(otpTimer);
+  };
+  clearInterval(otpTimer); tick(); otpTimer = setInterval(tick, 1000);
+}
+$("#resend").onclick = () => { startOtp(300, "#timer"); toast("A new code was sent.", "ok"); };
+$("#rResend").onclick = () => { startOtp(900, "#rTimer"); toast("A new code was sent.", "ok"); };
+$("#verifyForm").onsubmit = e => {
+  e.preventDefault();
+  const m = $("#verifyMsg");
+  if(otpLeft < 0) m.textContent = "This code has expired. Send a new one.";
+  else if(!/^\d{6}$/.test($("#vCode").value)) m.textContent = "Enter the 6-digit code.";
+  else { signIn(pending.email, pending.username); $("#vCode").value = ""; }
+};
+
+/* Real app: POST /auth/forgot-password sends a code stored in Redis for 15 minutes (otp:reset:<email>) */
+$("#forgotForm").onsubmit = e => {
+  e.preventDefault();
+  const em = $("#fEmail").value.trim();
+  if(!emailOk(em)) return $("#forgotMsg").textContent = "Enter a valid email address.";
+  $("#fSent").textContent = em; authView("reset");
+};
+/* Real app: POST /auth/reset-password { email, code, newPassword }; the code is deleted after one use */
+$("#resetForm").onsubmit = e => {
+  e.preventDefault();
+  const m = $("#resetMsg"), pw = $("#cPass").value;
+  if(otpLeft < 0) m.textContent = "This code has expired. Send a new one.";
+  else if(!/^\d{6}$/.test($("#cCode").value)) m.textContent = "Enter the 6-digit code.";
+  else if(pw.length < 8) m.textContent = "Password must be at least 8 characters.";
+  else if(pw !== $("#cConf").value) m.textContent = "Passwords don't match.";
+  else {
+    ["cCode","cPass","cConf"].forEach(i => $("#"+i).value = "");
+    authView("login");
+    $("#loginMsg").className = "msg ok"; $("#loginMsg").textContent = "Password updated. Sign in with your new password.";
+  }
+};
+authView("login");
+
+render();
+</script>
+</body>
+</html>

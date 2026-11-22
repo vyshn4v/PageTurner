@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+dist/
+tmp/
+.nx/
+*.tsbuildinfo
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Test Coverage
+coverage/
