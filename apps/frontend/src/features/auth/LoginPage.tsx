@@ -105,6 +105,32 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onSuccess }) =
         Continue with Google
       </Button>
 
+      <Button
+        variant="ghost"
+        fullWidth
+        onClick={async () => {
+          setEmail('demo@assistant.local');
+          setPassword('DemoPass123!');
+          try {
+            setIsLoading(true);
+            setError('');
+            const res = await apiRequest<AuthSessionResponse>('/auth/login', {
+              method: 'POST',
+              body: JSON.stringify({ email: 'demo@assistant.local', password: 'DemoPass123!' }),
+            });
+            setSession(res.token, res.user);
+            onSuccess();
+          } catch (err) {
+            setError(err instanceof Error ? err.message : 'Login failed');
+          } finally {
+            setIsLoading(false);
+          }
+        }}
+        isLoading={isLoading}
+      >
+        Use default account (demo)
+      </Button>
+
       <p className="switch">
         New here?{' '}
         <button

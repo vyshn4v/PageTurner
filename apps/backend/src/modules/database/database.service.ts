@@ -1,7 +1,8 @@
-import { Injectable, Logger, OnModuleDestroy, InternalServerErrorException } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit, OnModuleDestroy, InternalServerErrorException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { Pool } from 'pg';
+import * as bcrypt from 'bcrypt';
 import { UserProfile, DocumentItem } from '@workspace/shared-types';
 
 export interface StoredUser extends UserProfile {
@@ -10,7 +11,7 @@ export interface StoredUser extends UserProfile {
 }
 
 @Injectable()
-export class DatabaseService implements OnModuleDestroy {
+export class DatabaseService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(DatabaseService.name);
   private supabase: SupabaseClient | null = null;
   private pgPool: Pool | null = null;
@@ -62,6 +63,91 @@ export class DatabaseService implements OnModuleDestroy {
 
   getPgPool(): Pool | null {
     return this.pgPool;
+  }
+
+  async onModuleInit() {
+    await this.syncDefaultUser();
+  }
+
+  /**
+   * Syncs the default user from backend configuration to the database upon server startup.
+   * Inserts the user if missing, or updates password hash if credentials change.
+   */
+  async syncDefaultUser(): Promise<void> {
+    const email = (
+      this.configService.get<string>('DEMO_USER_EMAIL') ||
+      this.configService.get<string>('DEFAULT_USER_EMAIL') ||
+      'demo@assistant.local'
+    ).toLowerCase().trim();
+
+    const password =
+      this.configService.get<string>('DEMO_USER_PASSWORD') ||
+      this.configService.get<string>('DEFAULT_USER_PASSWORD') ||
+      'DemoPass123!';
+
+    const saltRounds = this.configService.get<number>('BCRYPT_SALT_ROUNDS', 12);
+
+    try {
+      if (!this.supabase) {
+        this.logger.warn('Supabase client not initialized; skipping default user database sync.');
+        return;
+      }
+
+      const client = this.supabase;
+      const hashedPassword = await bcrypt.hash(password, saltRounds);
+
+      // Check if user already exists in the real Supabase database
+      const { data: existingUser, error: checkError } = await client
+        .from('users')
+        .select('id, email')
+        .eq('email', email)
+        .maybeSingle();
+
+      if (checkError) {
+        this.logger.warn(`Could not verify default user in Supabase: ${checkError.message}`);
+        return;
+      }
+
+      if (existingUser) {
+        // Sync password hash and verification status in real database table
+        const { error: updateError } = await client
+          .from('users')
+          .update({
+            password_hash: hashedPassword,
+            is_verified: true,
+            updated_at: new Date().toISOString(),
+          })
+          .eq('id', existingUser.id);
+
+        if (updateError) {
+          this.logger.error(`Failed to update default user in database: ${updateError.message}`);
+        } else {
+          this.logger.log(`Synced default user credentials to Supabase database for: ${email}`);
+        }
+      } else {
+        // Insert new user into the real database
+        const now = new Date().toISOString();
+        const username = email.split('@')[0] || 'demo';
+        const { error: insertError } = await client
+          .from('users')
+          .insert({
+            email,
+            username,
+            password_hash: hashedPassword,
+            is_verified: true,
+            created_at: now,
+            updated_at: now,
+          });
+
+        if (insertError) {
+          this.logger.error(`Failed to seed default user into Supabase database: ${insertError.message}`);
+        } else {
+          this.logger.log(`Successfully created default user in Supabase database: ${email}`);
+        }
+      }
+    } catch (err) {
+      this.logger.error(`Error syncing default user to database: ${err instanceof Error ? err.message : String(err)}`);
+    }
   }
 
   onModuleDestroy() {
