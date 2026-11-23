@@ -59,8 +59,14 @@
   border-radius: 6px;
 }
 
-@media(max-width: 760px) {
+/* Mobile-first base: icon-only button */
+.modal-open-tab span {
+  display: none;
+}
+
+/* Progressive Tablet & Desktop Enhancement */
+@media (min-width: 761px) {
   .modal-open-tab span {
-    display: none;
+    display: inline;
   }
 }

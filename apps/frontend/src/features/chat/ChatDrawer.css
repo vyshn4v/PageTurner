@@ -14,12 +14,14 @@
   pointer-events: auto;
 }
 
+/* Chat Drawer - Mobile-First Base: Fullscreen (100% width & 100dvh) */
 .drawer {
   position: fixed;
   top: 0;
   right: 0;
   height: 100%;
-  width: var(--chat-w, 400px);
+  height: 100dvh;
+  width: 100%;
   max-width: 100%;
   background: var(--panel-head);
   border-left: 1px solid var(--line);
@@ -36,7 +38,9 @@
   transform: none;
 }
 
+/* Resizer hidden on mobile-first base */
 .resizer {
+  display: none;
   position: absolute;
   left: -5px;
   top: 0;
@@ -64,6 +68,17 @@
 
 .resizer:focus-visible {
   outline: 0;
+}
+
+/* Progressive Tablet & Desktop Enhancement */
+@media (min-width: 641px) {
+  .drawer {
+    width: var(--chat-w, 400px);
+  }
+
+  .resizer {
+    display: block;
+  }
 }
 
 .d-head {

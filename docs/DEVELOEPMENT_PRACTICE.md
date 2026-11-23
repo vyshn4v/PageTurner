@@ -134,6 +134,11 @@ export interface ApiResponse<T> {
    * **Zero Static Inline Styles:** Never write static `style={{ ... }}` objects in JSX markup. All visual presentation (layouts, colors, borders, typography, hover/active states) belongs in the dedicated CSS file. Inline styles are strictly reserved for dynamic, continuous runtime calculations (such as progress bar percentages `style={{ width: `${progress}%` }}` or draggable drawer width).
    * **Global CSS Isolation:** `global.css` is strictly reserved for `:root` CSS variables, design tokens, font family declarations, global element resets, and keyframe animations. Never place component-specific class definitions inside `global.css`.
    * **Automatic Route-Based CSS Chunking:** Direct component-level imports enable Vite to automatically code-split CSS into isolated chunk files loaded on demand per route (e.g. `ProfilePage.css`, `DocumentsPage.css`, `ChatDrawer.css`), keeping the initial bundle ultra-light.
+5. **Mobile-First Responsive Design Standard (Mandatory):**
+   * **Mobile-First Base Styling:** All CSS rules must define the mobile viewport (320px–480px) as the default unadorned baseline. Components are structured with single-column layouts, touch-friendly tap targets (minimum 44×44px on coarse pointers), and dynamic viewport units (`100dvh` to avoid mobile address bar jumps).
+   * **Progressive Enhancement via `min-width`:** Tablet and desktop layouts must exclusively be introduced through progressive `min-width` media queries (e.g., `@media (min-width: 641px)`, `@media (min-width: 761px)`, `@media (min-width: 901px)`).
+   * **Zero `max-width` Desktop-Down Queries:** Desktop-down overrides (`@media (max-width: ...)`) are strictly forbidden. Designing desktop-first and attempting to patch mobile downstream causes layout regressions, redundant CSS overrides, and poor performance on mobile devices.
+   * **Fluid & Adaptive UI:** Ensure all flex containers wrap gracefully (`flex-wrap: wrap`), headings and long strings do not overflow (`overflow-wrap: break-word`), and controls remain functional down to 320px viewport width.
 
 ---
 

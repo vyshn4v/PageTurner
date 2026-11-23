@@ -1,12 +1,13 @@
-/* Profile form */
+/* Profile Form - Mobile-First Base: Single Column */
 .profile-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 16px;
 }
 
-@media(max-width: 760px) {
+/* Progressive Tablet & Desktop Enhancement */
+@media (min-width: 761px) {
   .profile-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 }

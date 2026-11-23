@@ -184,4 +184,12 @@ Because Vite tracks CSS imports per module, route-based code splitting (`React.l
 - When a user lands on `/profile`, Vite loads `ProfilePage-[hash].css` and does not download document or chat styles.
 - When `/documents` is loaded, Vite fetches `DocumentsPage-[hash].css` and defers `ChatDrawer-[hash].css` until the drawer is opened.
 
+### 8.4 Mobile-First Responsive Design Standard
+- **Mobile-First Baseline:** Base CSS always styles the mobile experience (single column, touch targets >= 44px, full width modals and drawers, compact 64px icon sidebar, dynamic `100dvh` viewport height).
+- **Progressive `min-width` Breakpoints:** All responsive adaptations use progressive `min-width` queries:
+  - `@media (min-width: 641px)`: Tablet adjustments, dual-column headers, expanded pagers, resizable drawer with drag handle.
+  - `@media (min-width: 761px)`: Full 240px expanded sidebar with labels and user profile, dual-column profile cards, desktop modal dimensions.
+  - `@media (min-width: 901px)`: Split-screen authentication layout with navy brand showcase.
+- **Zero Desktop-Down Overrides:** Zero `@media (max-width: ...)` queries across all component stylesheets.
+
  
