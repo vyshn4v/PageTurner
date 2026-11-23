@@ -149,20 +149,13 @@
   outline-offset: 2px;
 }
 
+/* Document Card Top Row - Mobile-First Base */
 .d-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-}
-
-@media (min-width: 641px) {
-  .d-top {
-    flex-wrap: nowrap;
-    gap: 14px;
-    padding: 14px 16px;
-  }
 }
 
 .fi {
@@ -201,7 +194,7 @@
 }
 
 .d-info {
-  flex: 1;
+  flex: 1 1 180px;
   min-width: 0;
 }
 
@@ -215,11 +208,12 @@
 
 .d-meta {
   color: var(--muted);
-  font-size: 13px;
-  margin-top: 2px;
+  font-size: 12.5px;
+  margin-top: 3px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px 8px;
 }
 
 .dot {
@@ -229,10 +223,13 @@
   background: #c9ccd9;
 }
 
+/* Mobile-first: action buttons sit comfortably without squeezing details */
 .d-act {
   display: flex;
   gap: 8px;
-  flex-shrink: 0;
+  width: 100%;
+  justify-content: flex-end;
+  flex-wrap: wrap;
 }
 
 .pill {
@@ -242,6 +239,33 @@
   padding: 8px 16px;
   font-weight: 500;
   font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+}
+
+/* Progressive Tablet & Desktop Enhancement */
+@media (min-width: 641px) {
+  .d-top {
+    flex-wrap: nowrap;
+    gap: 14px;
+    padding: 14px 16px;
+  }
+
+  .d-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .d-meta {
+    flex-wrap: nowrap;
+  }
+
+  .d-act {
+    width: auto;
+    flex-shrink: 0;
+  }
 }
 
 .pill.view {
