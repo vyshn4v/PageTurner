@@ -139,17 +139,23 @@ For complete visual design and interaction rules, see [UI Implementation Plan](U
 
 #### 4.1 Reusable UI Component Library (`libs/ui-components`)
 To eliminate repetitive UI code and enforce consistency across the entire application, all generic UI elements reside in a shared Nx library (`libs/ui-components`) under the **"Compose, Never Duplicate"** rule:
-- **Button:** Reusable variants (`primary`, `secondary`, `outline`, `danger`, `ghost`) with built-in loading spinners and disabled states.
-- **Input / Form Elements:** Centralized text, password, and number inputs with floating labels, icons, and automated validation error message rendering.
-- **Modal / Dialog:** Accessible popup modal with backdrop overlay, animation, header, close button, and action buttons.
-- **ProgressBar:** Animated 0%–100% progress bar with status labels for background document uploads.
-- **Badge:** Status indicators with color-coding for document states (`PENDING`, `PROCESSING`, `COMPLETED`, `FAILED`).
-- **Card:** Reusable container panels with consistent border, rounded corners, padding, and elevation shadows.
-- **PageLoader / Skeleton:** Reusable placeholder skeleton screens and spinners for loading states.
+- **Button:** Reusable variants (`primary`, `secondary`, `outline`, `danger`, `ghost`) with built-in loading spinners and disabled states (`Button.tsx` + `Button.css`).
+- **Input / Form Elements:** Centralized text, password, and number inputs with floating labels, icons, and automated validation error message rendering (`Input.tsx` + `Input.css`).
+- **Modal / Dialog:** Accessible popup modal with backdrop overlay, animation, header, close button, and action buttons (`Modal.tsx` + `Modal.css`).
+- **ProgressBar:** Animated 0%–100% progress bar with status labels for background document uploads (`ProgressBar.tsx` + `ProgressBar.css`).
+- **Badge:** Status indicators with color-coding for document states (`Badge.tsx` + `Badge.css`).
+- **Card:** Reusable container panels with consistent border, rounded corners, padding, and elevation shadows (`Card.tsx` + `Card.css`).
+- **PageLoader / Skeleton:** Reusable placeholder skeleton screens and spinners for loading states (`PageLoader.tsx` + `PageLoader.css`).
 
 > **Engineering Rule:** Feature screens (`LoginPage`, `RegisterPage`, `DocumentsPage`, `ChatPage`) must **never write raw buttons or input markup**. They must strictly compose these shared UI primitives.
 
-#### 4.2 Route-Based Code Splitting (`React.lazy` & `Suspense`)
+#### 4.2 Component-Scoped CSS Separation Standard
+- **1-to-1 File Pairing:** Every component has its own isolated stylesheet (e.g., `Button.tsx` paired with `Button.css`, `DocumentsPage.tsx` with `DocumentsPage.css`).
+- **Zero Static Inline Styles:** No hardcoded style objects in JSX. Inline styles are allowed only for runtime dynamic values (such as upload progress percentage width).
+- **Global CSS Scope:** `global.css` is strictly reserved for `:root` design tokens, CSS variables, and base element resets.
+- **Route-Based CSS Chunking:** Component CSS imports enable Vite to generate isolated, route-scoped CSS chunks during build.
+
+#### 4.3 Route-Based Code Splitting (`React.lazy` & `Suspense`)
 To guarantee sub-300ms initial load times and prevent bundling the entire application into one heavy JavaScript file:
 - Every top-level page is dynamically imported via **`React.lazy()`**:
   ```tsx

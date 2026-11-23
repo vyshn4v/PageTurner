@@ -74,9 +74,10 @@ File icon on the left, then the file name, then size and file type with a small 
 | Status | Strip text | Buttons | Clickable |
 | :--- | :--- | :--- | :--- |
 | Uploading | "Uploading 42%" with a progress bar | Cancel | No |
-| Processing | "Processing. You can keep using the app." | None | No |
-| Completed | "Processed. Select to ask questions." | View file | Yes, opens chat |
-| Failed | "Processing stopped. Replace the file or try again." | Replace, Retry | No |
+| Processing | "Processing document content. You can keep using the app." | None (or Delete if > 2 min) | No |
+| Completed | "Ready. Click to ask questions." | View file, Delete | Yes, opens chat |
+| Failed | "Processing stopped. Please retry or delete this document." | Retry, Delete | No |
+| Delayed (> 2 min) | Same status strip text | Delete (Only) | No |
  
 ### Chat panel
 - Slides in from the right when a completed card is clicked.
@@ -137,4 +138,50 @@ Short messages appear at the bottom center of the screen for 4 seconds. Red for 
 - Sign in, create account, verify and reset password all show the right errors, and a successful sign in lands on Documents.
 - The chat opens only from a completed document and closes with ×, Esc, or a click outside.
 - All controls work with the keyboard and show a visible focus outline.
+
+---
+
+## 8. Component-Level CSS Architecture & Separation Standard
+
+To guarantee maintainability, eliminate dead styles, and enable fine-grained CSS bundle splitting, the project enforces a strict **1-to-1 Component-to-CSS Separation Standard**:
+
+### 8.1 Core Principles
+1. **Dedicated CSS File Per Component:** Every `.tsx` component file must have a matching `.css` file in the same directory (e.g. `Button.tsx` ➔ `Button.css`, `DocumentsPage.tsx` ➔ `DocumentsPage.css`).
+2. **Direct Component Imports:** The component imports its own CSS stylesheet directly at the top of the file (e.g., `import './Button.css';`).
+3. **No Monolithic Stylesheets:** Do not place disparate component styles in a shared file or `global.css`.
+4. **Zero Static Inline Styles:** Never use static `style={{ ... }}` objects. All static properties, hover states, transitions, media queries, and flexbox/grid layouts must live in the component CSS file. Inline styles are permitted solely for dynamic runtime computations (such as progress bar percentages `style={{ width: `${progress}%` }}` or dynamic chat panel drag width).
+5. **Role of `global.css`:** Confined strictly to `:root` CSS variables (colors, typography tokens, shadow definitions), base HTML element resets, and keyframe animations.
+
+### 8.2 File Organization
+
+```
+libs/ui-components/src/
+├── Badge.tsx           ──► Badge.css
+├── Button.tsx          ──► Button.css
+├── Card.tsx            ──► Card.css
+├── Input.tsx           ──► Input.css
+├── Modal.tsx           ──► Modal.css
+├── PageLoader.tsx      ──► PageLoader.css
+└── ProgressBar.tsx     ──► ProgressBar.css
+
+apps/frontend/src/
+├── App.tsx             ──► App.css (Sidebar, navigation, user info, signout button, layout shell)
+├── styles/global.css   ──► (Design tokens, resets, variables ONLY)
+└── features/
+    ├── auth/
+    │   └── AuthLayout.tsx       ──► AuthLayout.css
+    ├── chat/
+    │   └── ChatDrawer.tsx       ──► ChatDrawer.css
+    ├── documents/
+    │   ├── DocumentsPage.tsx    ──► DocumentsPage.css
+    │   └── FilePreviewModal.tsx ──► FilePreviewModal.css
+    └── profile/
+        └── ProfilePage.tsx      ──► ProfilePage.css
+```
+
+### 8.3 Performance & Bundling
+Because Vite tracks CSS imports per module, route-based code splitting (`React.lazy`) automatically results in **route-based CSS chunking**:
+- When a user lands on `/profile`, Vite loads `ProfilePage-[hash].css` and does not download document or chat styles.
+- When `/documents` is loaded, Vite fetches `DocumentsPage-[hash].css` and defers `ChatDrawer-[hash].css` until the drawer is opened.
+
  

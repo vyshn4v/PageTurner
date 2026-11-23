@@ -29,3 +29,4 @@ All detailed specifications and engineering practices are maintained under `/doc
 1. 🔒 **Zero Hardcoding Rule:** All configurable values, API keys, ports, and limits **MUST be in `.env`**. No hardcoding in code.
 2. 🛡️ **Data Privacy:** All database and vector search queries must strictly enforce tenant isolation (`WHERE documents.user_id = $userId`).
 3. ⚡ **Zero Server Bottleneck:** Heavy document extraction, chunking, and embedding generation must run serverless via Supabase Edge Functions—never on the Nest.js API server.
+4. 🎨 **Component-Scoped CSS Separation:** Every React component (`.tsx`) must have its own dedicated `.css` file placed adjacent to it (e.g. `Button.tsx` ➔ `Button.css`). Zero monolithic stylesheets and zero static inline styles (`style={{ ... }}`). Inline styles are permitted only for dynamic runtime calculations.

@@ -128,6 +128,12 @@ export interface ApiResponse<T> {
      * `useRagChat()`: Message history, sending questions, rendering stream answers.
 3. **State Management:**
    * Use **Zustand** for lightweight global auth session state.
+4. **Component-Scoped CSS Separation Standard (Mandatory):**
+   * **1-to-1 Component-to-CSS Mapping:** Every React component (`.tsx`) MUST maintain its styles in its own dedicated `.css` file placed directly adjacent to the component file (e.g., `Button.tsx` ➔ `Button.css`, `Card.tsx` ➔ `Card.css`, `DocumentsPage.tsx` ➔ `DocumentsPage.css`).
+   * **No Monolithic Stylesheets:** Never bundle styles for multiple distinct components into a single file. Each component directly imports only its own stylesheet (e.g., `import './Button.css'`).
+   * **Zero Static Inline Styles:** Never write static `style={{ ... }}` objects in JSX markup. All visual presentation (layouts, colors, borders, typography, hover/active states) belongs in the dedicated CSS file. Inline styles are strictly reserved for dynamic, continuous runtime calculations (such as progress bar percentages `style={{ width: `${progress}%` }}` or draggable drawer width).
+   * **Global CSS Isolation:** `global.css` is strictly reserved for `:root` CSS variables, design tokens, font family declarations, global element resets, and keyframe animations. Never place component-specific class definitions inside `global.css`.
+   * **Automatic Route-Based CSS Chunking:** Direct component-level imports enable Vite to automatically code-split CSS into isolated chunk files loaded on demand per route (e.g. `ProfilePage.css`, `DocumentsPage.css`, `ChatDrawer.css`), keeping the initial bundle ultra-light.
 
 ---
 
