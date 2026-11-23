@@ -1,0 +1,425 @@
+/* Chat drawer & Resizer */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 7, 43, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  z-index: 50;
+}
+
+.scrim.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: var(--chat-w, 400px);
+  max-width: 100%;
+  background: var(--panel-head);
+  border-left: 1px solid var(--line);
+  box-shadow: -12px 0 32px rgba(7, 7, 43, 0.12);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.28s ease;
+  z-index: 55;
+  overflow: hidden;
+}
+
+.drawer.open {
+  transform: none;
+}
+
+.resizer {
+  position: absolute;
+  left: -5px;
+  top: 0;
+  width: 10px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 3;
+  touch-action: none;
+}
+
+.resizer::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: transparent;
+  transition: background 0.15s;
+}
+
+.resizer:hover::after, .resizer.drag::after, .resizer:focus-visible::after {
+  background: var(--blue);
+}
+
+.resizer:focus-visible {
+  outline: 0;
+}
+
+.d-head {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.d-head div {
+  flex: 1;
+  min-width: 0;
+}
+
+.d-head b {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.d-head small {
+  color: var(--muted);
+}
+
+.chat-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.055;
+  color: var(--blue);
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-watermark svg {
+  width: 220px;
+  height: 220px;
+  display: block;
+}
+
+.msgs {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  overflow: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: transparent;
+}
+
+.m {
+  position: relative;
+  z-index: 1;
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+.m.bot {
+  background: #fff;
+  border: 1px solid var(--line);
+  align-self: flex-start;
+}
+
+.m.me {
+  background: var(--blue);
+  color: #fff;
+  align-self: flex-end;
+}
+
+.m small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.chat-plain-text {
+  white-space: pre-wrap;
+}
+
+.chat-loading-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.chat-loading-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--blue);
+  border-radius: 50%;
+  animation: spin 1s infinite;
+}
+
+.composer {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  display: flex;
+  gap: 8px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.composer input {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+/* Real-Time SSE Plain-Text Status with Animated Icon (No Colored Boxes) */
+.status-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #555a73;
+  line-height: 1.4;
+  user-select: none;
+}
+
+.status-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.status-svg-spin {
+  animation: status-spin 1.4s linear infinite;
+}
+
+.status-svg-pulse {
+  animation: status-pulse 1.3s ease-in-out infinite;
+}
+
+.status-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid rgba(43, 108, 240, 0.25);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: status-spin 0.8s linear infinite;
+}
+
+@keyframes status-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes status-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.status-live-text {
+  color: #555a73;
+}
+
+.cursor-blink {
+  display: inline-block;
+  width: 2px;
+  height: 14px;
+  background: var(--blue);
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: cursor-blink 0.8s infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.m-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.citation-pill {
+  font-size: 11px;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.eval-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.eval-badge.eval-pass {
+  background: #ecfbf2;
+  color: #12905f;
+  border: 1px solid #bbf7d0;
+}
+
+.eval-badge.eval-warn {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+/* Structured Markdown Typography in Chat Bubbles */
+.markdown-body {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.markdown-body > *:first-child {
+  margin-top: 0;
+}
+
+.markdown-body > *:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body p {
+  margin: 0 0 10px 0;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 14px 0 6px 0;
+  color: #07072b;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 6px 0 10px 0;
+  padding-left: 20px;
+}
+
+.markdown-body li {
+  margin-bottom: 4px;
+  line-height: 1.55;
+}
+
+.markdown-body strong {
+  font-weight: 600;
+  color: #07072b;
+}
+
+.markdown-body code {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  background: #f1f2f6;
+  color: #1e1b4b;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #e2e4ed;
+}
+
+.markdown-body pre {
+  margin: 10px 0;
+  padding: 10px 14px;
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.markdown-body pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border: 0;
+}
+
+.markdown-body blockquote {
+  margin: 8px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--blue);
+  background: #f8f9fc;
+  color: var(--muted);
+  border-radius: 0 6px 6px 0;
+}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 12.5px;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  text-align: left;
+}
+
+.markdown-body th {
+  background: var(--panel-head);
+  font-weight: 600;
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .drawer, .scrim {
+    transition: none;
+  }
+  .status-svg-spin, .status-svg-pulse, .status-spinner, .cursor-blink {
+    animation-duration: 4s;
+  }
+}

@@ -1,4 +1,5 @@
 import React from 'react';
+import './Badge.css';
 
 export type BadgeVariant = 'COMPLETED' | 'PROCESSING' | 'FAILED' | 'UPLOADING';
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Modal } from '@workspace/ui-components';
+import './FilePreviewModal.css';
 
 export interface FilePreviewModalProps {
   isOpen: boolean;
@@ -92,7 +93,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
       )}
 
       {!isPdf && !isTxt && (
-        <div className="m-note" style={{ padding: '20px', textAlign: 'center' }}>
+        <div className="m-note m-note-centered">
           Word and binary files cannot be directly rendered in the browser.
           <br /><br />
           {objectUrl && (

@@ -1,0 +1,12 @@
+.prog-wrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+}
+
+.prog-pct {
+  font-size: 12px;
+  min-width: 36px;
+  text-align: right;
+}

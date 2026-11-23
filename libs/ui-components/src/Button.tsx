@@ -1,4 +1,5 @@
 import React from 'react';
+import './Button.css';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'ghost' | 'danger' | 'outline';
@@ -22,9 +23,9 @@ export const Button: React.FC<ButtonProps> = ({
       case 'ghost':
         return 'btn ghost';
       case 'danger':
-        return 'pill red';
+        return 'btn danger';
       case 'outline':
-        return 'pill';
+        return 'btn ghost';
       case 'primary':
       default:
         return 'btn';
@@ -44,13 +45,13 @@ export const Button: React.FC<ButtonProps> = ({
       {...props}
     >
       {isLoading ? (
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-          <span style={{ display: 'inline-block', width: '12px', height: '12px', border: '2px solid currentColor', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 0.6s linear infinite' }} />
+        <span className="btn-loading-wrap">
+          <span className="btn-spinner" />
           <span>Loading...</span>
         </span>
       ) : (
         <>
-          {icon && <span style={{ marginRight: '6px', display: 'inline-flex', alignItems: 'center' }}>{icon}</span>}
+          {icon && <span className="btn-icon-wrap">{icon}</span>}
           {children}
         </>
       )}

@@ -3,6 +3,7 @@ import { DocumentItem, ChatMessage, ChatStreamStep } from '@workspace/shared-typ
 import { apiStream } from '../../services/api';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
+import './ChatDrawer.css';
 
 marked.setOptions({
   gfm: true,
@@ -423,13 +424,13 @@ export const ChatDrawer: React.FC<ChatDrawerProps> = ({
                     {m.isStreaming && m.step === 'generating' && <span className="cursor-blink" />}
                   </div>
                 ) : (
-                  <div style={{ whiteSpace: 'pre-wrap' }}>{m.text}</div>
+                  <div className="chat-plain-text">{m.text}</div>
                 )
               ) : (
                 m.isStreaming &&
                 !m.step && (
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--muted)' }}>
-                    <span style={{ width: '8px', height: '8px', background: 'var(--blue)', borderRadius: '50%', animation: 'spin 1s infinite' }} />
+                  <span className="chat-loading-indicator">
+                    <span className="chat-loading-dot" />
                     Thinking...
                   </span>
                 )

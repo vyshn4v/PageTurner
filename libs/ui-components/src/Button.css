@@ -1,0 +1,62 @@
+.btn {
+  background: var(--blue);
+  color: #fff;
+  border: 0;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  transition: opacity 0.15s;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:hover {
+  opacity: 0.92;
+}
+
+.btn.ghost {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.btn.ghost:hover {
+  background: var(--panel-head);
+}
+
+.btn.full {
+  width: 100%;
+  padding: 11px 16px;
+  margin-bottom: 10px;
+}
+
+.btn.danger {
+  background: #ef4136;
+  border-color: #ef4136;
+  color: #fff;
+}
+
+.btn-loading-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+.btn-icon-wrap {
+  margin-right: 6px;
+  display: inline-flex;
+  align-items: center;
+}

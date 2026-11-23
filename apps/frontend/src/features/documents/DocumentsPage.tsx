@@ -2,6 +2,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { DocumentItem, PaginatedDocumentsResponse, RequestUploadResponse } from '@workspace/shared-types';
 import { FilePreviewModal } from './FilePreviewModal';
 import { apiRequest } from '../../services/api';
+import './DocumentsPage.css';
 
 export interface DocumentsPageProps {
   searchTerm: string;
@@ -319,28 +320,18 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
 
   return (
     <section className="page active" id="page-docs">
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', gap: '16px' }}>
+      <div className="doc-header">
         <div>
-          <h1 style={{ margin: 0 }}>Documents</h1>
-          <p className="sub" style={{ margin: '4px 0 0 0' }}>Upload files and select any completed document to ask questions about it.</p>
+          <h1>Documents</h1>
+          <p className="sub doc-header-sub">Upload files and select any completed document to ask questions about it.</p>
         </div>
         <button
           type="button"
-          className="btn ghost"
+          className="btn ghost doc-refresh-btn"
           id="refreshBtn"
           aria-label="Refresh documents"
           onClick={() => fetchDocuments(page, searchTerm)}
           disabled={isLoading}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            fontSize: '13px',
-            cursor: isLoading ? 'default' : 'pointer',
-            padding: '7px 14px',
-            height: '36px',
-            whiteSpace: 'nowrap',
-          }}
         >
           <svg
             width="15"
@@ -351,9 +342,7 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            style={{
-              animation: isLoading ? 'spin 1s linear infinite' : 'none',
-            }}
+            className={`doc-refresh-icon ${isLoading ? 'spinning' : ''}`}
             aria-hidden="true"
           >
             <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
@@ -362,7 +351,7 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
         </button>
       </div>
 
-      {/* Demo Notice Banner */}
+      {/* Development Notice Banner */}
       <div className="demo-notice-banner" role="status">
         <div className="demo-notice-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -372,9 +361,9 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
           </svg>
         </div>
         <div className="demo-notice-content">
-          <strong className="demo-notice-title">Demo Notice:</strong>
+          <strong className="demo-notice-title">Development Notice:</strong>
           <span className="demo-notice-text">
-            Only one document can be processed at a time. Please upload concise documents (text size up to ~20–25 pages or ~100,000 characters, under 5 MB file size). Very large documents cannot be processed due to demo capacity limits.
+            This is a development environment. Only one document can be processed at a time. Please upload concise development documents (text size up to ~20–25 pages or ~100,000 characters, under 5 MB file size). Very large documents cannot be processed due to development capacity limits.
           </span>
         </div>
       </div>
@@ -386,7 +375,6 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
         onClick={() => {
           fileInputRef.current?.click();
         }}
-        style={{ cursor: 'pointer' }}
         onDragEnter={(e) => { e.preventDefault(); setIsDragOver(true); }}
         onDragOver={(e) => { e.preventDefault(); setIsDragOver(true); }}
         onDragLeave={() => setIsDragOver(false)}
@@ -399,32 +387,16 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
       >
         <b>Upload a document</b>
         <span>Drag and drop, or select a file. PDF, DOCX or TXT, up to 5 MB.</span>
-        <div style={{ marginTop: '10px' }}>
+        <div className="dropzone-btn-wrap">
           <button
             type="button"
             id="uploadBtn"
+            className="dropzone-upload-btn"
             aria-label="Upload document"
             title="Click or drag files here to upload"
             onClick={(e) => {
               e.stopPropagation();
               fileInputRef.current?.click();
-            }}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              background: 'none',
-              border: 'none',
-              padding: '6px',
-              cursor: 'pointer',
-              color: '#000000',
-              transition: 'transform 0.2s ease',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = 'scale(1.08)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = 'scale(1)';
             }}
           >
             <svg
@@ -466,7 +438,7 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
       {/* Documents List */}
       <div id="rows">
         {docs.length === 0 && !isLoading ? (
-          <div className="empty" style={{ padding: '40px', textAlign: 'center', color: 'var(--muted)' }}>
+          <div className="empty doc-empty">
             {searchTerm ? `No documents match "${searchTerm}".` : 'No documents uploaded yet. Upload a document above to get started.'}
           </div>
         ) : (
@@ -601,20 +573,20 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
                 )}
 
                 {doc.status === 'FAILED' && (() => {
-                  const fullError = doc.errorMessage || 'Processing stopped. Replace the file or retry.';
+                  const fullError = doc.errorMessage || 'Processing stopped. Please retry or delete this document.';
                   const isLong = fullError.length > 85;
                   const isExpanded = Boolean(expandedErrorDocIds[doc.id]);
                   const displayText = isLong && !isExpanded ? `${fullError.slice(0, 85)}...` : fullError;
 
                   return (
-                    <div className="d-foot f-err" style={{ alignItems: 'flex-start' }}>
-                      <span className="ic" style={{ marginTop: '2px' }}>!</span>
-                      <div style={{ flex: 1, minWidth: 0, wordBreak: 'break-word', lineHeight: '1.4' }}>
+                    <div className="d-foot f-err d-foot-error">
+                      <span className="ic ic-top">!</span>
+                      <div className="d-foot-err-text">
                         <span>{displayText}</span>
                         {isLong && (
                           <button
                             type="button"
-                            className="link"
+                            className="link d-foot-more-btn"
                             aria-expanded={isExpanded}
                             onClick={(e) => {
                               e.stopPropagation();
@@ -622,17 +594,6 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
                                 ...prev,
                                 [doc.id]: !prev[doc.id],
                               }));
-                            }}
-                            style={{
-                              marginLeft: '6px',
-                              color: '#000000',
-                              fontWeight: 600,
-                              textDecoration: 'underline',
-                              cursor: 'pointer',
-                              background: 'none',
-                              border: 'none',
-                              padding: 0,
-                              font: 'inherit',
                             }}
                           >
                             {isExpanded ? 'Show less' : 'Read more'}

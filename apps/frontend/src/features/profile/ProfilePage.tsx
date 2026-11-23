@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Card, Button, Input } from '@workspace/ui-components';
 import { useAuthStore } from '../../stores/auth.store';
 import { apiRequest } from '../../services/api';
+import './ProfilePage.css';
 
 export interface ProfilePageProps {
   onSignOut: () => void;
@@ -93,7 +94,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onSignOut, showToast }
           </Button>
         }
       >
-        <div className="grid">
+        <div className="profile-grid">
           <div className="field">
             <label htmlFor="email">Email</label>
             <input id="email" readOnly value={user?.email || ''} />
@@ -115,7 +116,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onSignOut, showToast }
 
       {/* Change Password Card */}
       <Card title="Change password">
-        <div className="grid">
+        <div className="profile-grid">
           <Input
             label="Current password"
             id="cur"

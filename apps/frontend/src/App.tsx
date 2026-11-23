@@ -2,6 +2,7 @@ import { useState, Suspense, lazy, useCallback } from 'react';
 import { useAuthStore } from './stores/auth.store';
 import { PageLoader } from '@workspace/ui-components';
 import { DocumentItem } from '@workspace/shared-types';
+import './App.css';
 
 // Route-Based Code Splitting (React.lazy + Suspense)
 const LoginPage = lazy(() => import('./features/auth/LoginPage'));
@@ -155,12 +156,33 @@ export function App() {
               </button>
             </nav>
             <div className="who">
-              <div>
+              <div className="who-info">
                 <b id="sideName">{displayName}</b>
                 <span id="sideEmail">{user?.email}</span>
               </div>
-              <button className="link signout" onClick={handleSignOut}>
-                Sign out
+              <button
+                type="button"
+                className="signout-btn"
+                onClick={handleSignOut}
+                title="Sign out of your account"
+                aria-label="Sign out"
+              >
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                <span>Sign out</span>
               </button>
             </div>
           </aside>
