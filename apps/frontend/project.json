@@ -25,6 +25,13 @@
       "options": {
         "configFile": "apps/frontend/vite.config.ts"
       }
+    },
+    "preview": {
+      "executor": "@nx/vite:preview-server",
+      "options": {
+        "buildTarget": "frontend:build",
+        "configFile": "apps/frontend/vite.config.ts"
+      }
     }
   }
 }

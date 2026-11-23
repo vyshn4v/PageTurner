@@ -5,6 +5,10 @@ import path from 'path';
 
 export default defineConfig({
   root: __dirname,
+  mode: 'production',
+  define: {
+    'process.env.NODE_ENV': JSON.stringify('production'),
+  },
   plugins: [react()],
   test: {
     globals: true,
@@ -15,6 +19,17 @@ export default defineConfig({
     outDir: '../../dist/apps/frontend',
     emptyOutDir: true,
     reportCompressedSize: true,
+    minify: 'esbuild',
+    target: 'esnext',
+    cssCodeSplit: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom'],
+          state: ['zustand'],
+        },
+      },
+    },
   },
   server: {
     port: 5173,

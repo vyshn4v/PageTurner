@@ -7,6 +7,7 @@
     "dev:backend": "nx serve backend",
     "dev:frontend": "nx serve frontend",
     "build": "nx run-many -t build",
+    "preview": "nx run frontend:preview",
     "test": "nx run-many -t test",
     "lint": "nx run-many -t lint",
     "redis:up": "docker compose up -d",
