@@ -294,12 +294,14 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
   // Documents Operations (Strict Tenant Isolation WHERE user_id = $userId)
   async getUserActiveProcessingDocument(userId: string): Promise<DocumentItem | null> {
     const client = this.getSupabaseClient();
+    const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000).toISOString();
 
     const { data, error } = await client
       .from('documents')
       .select('*')
       .eq('user_id', userId)
       .in('status', ['UPLOADING', 'PROCESSING'])
+      .gt('updated_at', fiveMinutesAgo)
       .maybeSingle();
 
     if (error) {

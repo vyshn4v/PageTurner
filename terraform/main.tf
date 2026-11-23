@@ -20,7 +20,6 @@ resource "supabase_storage_bucket" "documents" {
   file_size_limit    = 5242880 # 5 MB in bytes
   allowed_mime_types = [
     "application/pdf",
-    "application/msword",
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     "text/plain"
   ]

@@ -4,7 +4,23 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.48.1";
-import { GoogleGenerativeAI } from "https://esm.sh/@google/generative-ai@0.21.0";
+import { GoogleGenerativeAI, TaskType } from "https://esm.sh/@google/generative-ai@0.21.0";
+import { getDocumentProxy, extractText } from "npm:unpdf@0.12.1";
+import mammoth from "npm:mammoth@1.8.0";
+import { Buffer } from "node:buffer";
+
+// ==========================================
+// Configurable Ingestion Constants
+// ==========================================
+const MODEL_NAME = Deno.env.get("GEMINI_EMBEDDING_MODEL") ?? "gemini-embedding-001";
+const OUTPUT_DIMENSIONALITY = 768;
+const BATCH_SIZE = 10;
+const BATCH_PAUSE_MS = 4500; // 4.5s delay keeps token usage strictly < 30k tokens/min on Free Tier
+const MAX_CHUNKS = 180; // Guard against Edge Function wall-clock timeout
+const INSERT_GROUP_SIZE = 100; // PostgREST vector insertion batch size
+const CHUNK_SIZE = 800;
+const CHUNK_OVERLAP = 150;
+const PROCESSING_LEASE_MS = 60000; // 60s concurrency lease to avoid duplicate webhook replays
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 
@@ -64,15 +80,24 @@ serve(async (req) => {
     const rawBody = await req.json();
     console.log(`[ingest-document] Payload parsed:`, JSON.stringify(rawBody, null, 2));
 
+    const isRetry = Boolean(
+      rawBody.isRetry ||
+      rawBody.type === "RETRY" ||
+      rawBody.retry === true ||
+      req.headers.get("x-is-retry") === "true"
+    );
+
+    let existingDoc: { id: string; mime_type: string; filename: string; status: string; updated_at: string } | null = null;
+
     // 1. Identify Payload Source (Supabase Storage Webhook vs Direct Call)
-    if (rawBody.record && (rawBody.table === "objects" || rawBody.schema === "storage")) {
-      console.log(`[ingest-document] Detected source: Supabase Storage Webhook`);
+    if (rawBody.record && (rawBody.table === "objects" || rawBody.schema === "storage" || rawBody.record.bucket_id || rawBody.record.name)) {
+      console.log(`[ingest-document] Detected source: Supabase Storage Webhook / Storage Payload`);
       const record = rawBody.record;
 
       console.log(`[ingest-document] Storage bucket: "${record.bucket_id}", Object name: "${record.name}"`);
 
       // Only process uploads to the 'documents' bucket
-      if (record.bucket_id !== "documents") {
+      if (record.bucket_id && record.bucket_id !== "documents") {
         console.log(`[ingest-document] Skipping non-document bucket: "${record.bucket_id}"`);
         return new Response(
           JSON.stringify({ message: `Ignored upload in bucket: ${record.bucket_id}` }),
@@ -80,35 +105,42 @@ serve(async (req) => {
         );
       }
 
-      path = record.name;
-      mime = record.metadata?.mimetype || "application/octet-stream";
+      path = record.name || rawBody.filePath;
+      mime = record.metadata?.mimetype || rawBody.mimeType || "application/octet-stream";
 
       console.log(`[ingest-document] Querying public.documents for file_path: "${path}"...`);
 
       // Look up matching document record in public.documents
-      let { data: doc, error: docLookupError } = await supabase
+      let docQuery = supabase
         .from("documents")
-        .select("id, mime_type, filename")
-        .eq("file_path", path)
-        .maybeSingle();
+        .select("id, mime_type, filename, status, updated_at");
+
+      if (rawBody.documentId) {
+        docQuery = docQuery.eq("id", rawBody.documentId);
+      } else if (path) {
+        docQuery = docQuery.eq("file_path", path);
+      }
+
+      let { data: doc, error: docLookupError } = await docQuery.maybeSingle();
 
       if (docLookupError) {
         console.warn(`[ingest-document] Initial DB lookup error: ${docLookupError.message}`);
       }
 
       // Brief retry if DB record insertion finishes milliseconds after storage hook
-      if (!doc) {
+      if (!doc && path) {
         console.log(`[ingest-document] Record not found yet, retrying in 1000ms...`);
         await new Promise((r) => setTimeout(r, 1000));
         const retry = await supabase
           .from("documents")
-          .select("id, mime_type, filename")
+          .select("id, mime_type, filename, status, updated_at")
           .eq("file_path", path)
           .maybeSingle();
         doc = retry.data;
       }
 
       if (doc) {
+        existingDoc = doc;
         docId = doc.id;
         if (doc.mime_type) mime = doc.mime_type;
         console.log(`[ingest-document] Match confirmed in DB -> Document ID: ${docId} ("${doc.filename}")`);
@@ -121,6 +153,15 @@ serve(async (req) => {
       path = rawBody.filePath;
       mime = rawBody.mimeType;
       console.log(`[ingest-document] Target: docId=${docId}, path=${path}, mime=${mime}`);
+
+      if (docId) {
+        const { data: doc } = await supabase
+          .from("documents")
+          .select("id, mime_type, filename, status, updated_at")
+          .eq("id", docId)
+          .maybeSingle();
+        existingDoc = doc;
+      }
     }
 
     if (!docId || !path) {
@@ -134,7 +175,23 @@ serve(async (req) => {
       );
     }
 
-    // 2. Mark document as PROCESSING in DB
+    // 2. Check for duplicate run / webhook replay (within 60 seconds lease)
+    // NOTE: Explicit retry requests bypass the lease check
+    if (!isRetry && existingDoc && existingDoc.status === "PROCESSING" && existingDoc.updated_at) {
+      const updatedAtMs = new Date(existingDoc.updated_at).getTime();
+      const ageMs = Date.now() - updatedAtMs;
+      if (ageMs < PROCESSING_LEASE_MS) {
+        console.log(`[ingest-document] Document ${docId} is already processing (lease active, started ${Math.round(ageMs / 1000)}s ago). Exiting.`);
+        return new Response(
+          JSON.stringify({ message: "Already processing", documentId: docId }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        );
+      }
+    } else if (isRetry) {
+      console.log(`[ingest-document] Document ${docId} is being retried. Bypassing lease check.`);
+    }
+
+    // 3. Mark document as PROCESSING in DB
     console.log(`[ingest-document] Marking document ${docId} as PROCESSING...`);
     const { error: statusUpdateError } = await supabase
       .from("documents")
@@ -145,7 +202,7 @@ serve(async (req) => {
       console.warn(`[ingest-document] Notice: Could not set status to PROCESSING: ${statusUpdateError.message}`);
     }
 
-    // 3. Download raw file buffer from Supabase Storage
+    // 4. Download raw file buffer from Supabase Storage
     console.log(`[ingest-document] Downloading file from storage bucket "documents" at path "${path}"...`);
     const { data: fileData, error: downloadError } = await supabase.storage
       .from("documents")
@@ -158,76 +215,185 @@ serve(async (req) => {
 
     let extractedText = "";
 
-    // 4. Extract text based on file format
-    console.log(`[ingest-document] Extracting text content (MIME: ${mime})...`);
-    if (mime?.includes("text") || path.endsWith(".txt")) {
-      extractedText = await fileData.text();
-    } else {
-      const buffer = await fileData.arrayBuffer();
-      const decoder = new TextDecoder("utf-8", { fatal: false });
-      extractedText = decoder.decode(buffer);
+    // 5. Real text extraction based on file format
+    console.log(`[ingest-document] Extracting text content (MIME: ${mime}, Path: ${path})...`);
+    const lowerPath = path.toLowerCase();
+
+    // Explicitly reject old binary .doc format
+    if (mime?.includes("msword") || lowerPath.endsWith(".doc")) {
+      throw new Error("Old .doc files are not supported. Please upload .docx or PDF.");
     }
 
-    extractedText = extractedText.replace(/\0/g, "").trim();
+    if (mime?.includes("pdf") || lowerPath.endsWith(".pdf")) {
+      console.log(`[ingest-document] Parsing PDF via unpdf...`);
+      const buffer = await fileData.arrayBuffer();
+      const pdf = await getDocumentProxy(new Uint8Array(buffer));
+      const { text } = await extractText(pdf, { mergePages: true });
+      extractedText = Array.isArray(text) ? text.join("\n") : (text || "");
+    } else if (
+      mime?.includes("vnd.openxmlformats-officedocument.wordprocessingml.document") ||
+      lowerPath.endsWith(".docx")
+    ) {
+      console.log(`[ingest-document] Parsing DOCX via mammoth...`);
+      const buffer = await fileData.arrayBuffer();
+      const { value } = await mammoth.extractRawText({ buffer: Buffer.from(buffer) });
+      extractedText = value || "";
+    } else if (mime?.includes("text") || lowerPath.endsWith(".txt")) {
+      console.log(`[ingest-document] Decoding plain text...`);
+      try {
+        extractedText = await fileData.text();
+      } catch {
+        const buffer = await fileData.arrayBuffer();
+        const decoder = new TextDecoder("utf-8", { fatal: false });
+        extractedText = decoder.decode(buffer);
+      }
+    } else {
+      // General text fallback
+      try {
+        extractedText = await fileData.text();
+      } catch {
+        const buffer = await fileData.arrayBuffer();
+        const decoder = new TextDecoder("utf-8", { fatal: false });
+        extractedText = decoder.decode(buffer);
+      }
+    }
+
+    const isPdfFile = Boolean(mime?.includes("pdf") || lowerPath.endsWith(".pdf"));
+
+    // Strip BOM, null bytes, and trim whitespace
+    extractedText = extractedText.replace(/^\uFEFF/, "").replace(/\0/g, "").trim();
     console.log(`[ingest-document] Text extraction finished. Total characters: ${extractedText.length}`);
 
-    if (!extractedText || extractedText.length < 10) {
-      extractedText = `Document content for ${path.split("/").pop()}. (Text extraction completed)`;
+    // Validate extracted text
+    if (isPdfFile && extractedText.length < 10) {
+      throw new Error("No readable text found in PDF (scanned or image-only PDF? Please upload a PDF with selectable text).");
     }
 
-    // 5. Recursive character chunking (800 chars with 150 overlap)
-    const chunkSize = 800;
-    const overlap = 150;
+    if (extractedText.length === 0) {
+      throw new Error("No readable text found in the document. The file appears to be empty.");
+    }
+
+    // 6. Recursive character chunking (800 chars with 150 overlap)
     const chunks: string[] = [];
 
-    for (let i = 0; i < extractedText.length; i += chunkSize - overlap) {
-      const chunk = extractedText.substring(i, i + chunkSize).trim();
-      if (chunk.length > 20) {
+    for (let i = 0; i < extractedText.length; i += CHUNK_SIZE - CHUNK_OVERLAP) {
+      const chunk = extractedText.substring(i, i + CHUNK_SIZE).trim();
+      if (chunk.length > 0) {
         chunks.push(chunk);
       }
     }
 
     if (chunks.length === 0) {
-      chunks.push(extractedText.slice(0, 500));
+      chunks.push(extractedText);
     }
     console.log(`[ingest-document] Created ${chunks.length} text chunk(s) for vector embedding.`);
 
-    // 6. Generate 768-dimensional embeddings using Gemini gemini-embedding-001
-    console.log(`[ingest-document] Initializing Google Gemini model: gemini-embedding-001 (Key present: ${Boolean(GEMINI_API_KEY)})...`);
+    // Fail early if document exceeds wall-clock execution capacity
+    if (chunks.length > MAX_CHUNKS) {
+      throw new Error(`Document too large (${chunks.length} chunks, max ${MAX_CHUNKS}). Please upload a smaller file.`);
+    }
+
+    // 7. Generate 768-dimensional embeddings using batchEmbedContents with retry backoff & 4.5s pacing
+    console.log(`[ingest-document] Initializing Google Gemini model: ${MODEL_NAME} (Key present: ${Boolean(GEMINI_API_KEY)})...`);
     const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
-    const embeddingModel = genAI.getGenerativeModel({ model: "gemini-embedding-001" });
+    const embeddingModel = genAI.getGenerativeModel({ model: MODEL_NAME });
     const recordsToInsert = [];
 
-    for (let idx = 0; idx < chunks.length; idx++) {
-      const chunkText = chunks[idx];
-      const embedResult = await embeddingModel.embedContent({
+    const numBatches = Math.ceil(chunks.length / BATCH_SIZE);
+    console.log(`[ingest-document] Processing ${chunks.length} chunks across ${numBatches} batch(es) (Batch size: ${BATCH_SIZE}, Pause: ${BATCH_PAUSE_MS}ms)...`);
+
+    for (let batchIdx = 0; batchIdx < numBatches; batchIdx++) {
+      const start = batchIdx * BATCH_SIZE;
+      const end = Math.min(start + BATCH_SIZE, chunks.length);
+      const batchChunks = chunks.slice(start, end);
+
+      const requests = batchChunks.map((chunkText) => ({
         content: { role: "user", parts: [{ text: chunkText }] },
-        outputDimensionality: 768,
-      });
-      const vector = embedResult.embedding.values;
+        taskType: TaskType.RETRIEVAL_DOCUMENT,
+        outputDimensionality: OUTPUT_DIMENSIONALITY,
+      }));
 
-      recordsToInsert.push({
-        document_id: docId,
-        chunk_index: idx,
-        content: chunkText,
-        embedding: vector,
-      });
+      // Embed batch with retry logic for 429 quota rate limits
+      let batchEmbeddings: { values: number[] }[] = [];
+      const MAX_RETRIES = 4;
+
+      for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+        try {
+          console.log(`[ingest-document] Embedding batch ${batchIdx + 1}/${numBatches} (chunks ${start + 1}–${end})...`);
+          const res = await embeddingModel.batchEmbedContents({ requests });
+          batchEmbeddings = res.embeddings;
+          break;
+        } catch (err: any) {
+          const errMsg = err?.message || String(err);
+          const is429 =
+            errMsg.includes("429") ||
+            errMsg.includes("Quota exceeded") ||
+            errMsg.includes("RESOURCE_EXHAUSTED");
+
+          if (is429 && attempt < MAX_RETRIES) {
+            let waitMs = 15000;
+            const match =
+              errMsg.match(/retry in ([0-9.]+)s/i) ||
+              errMsg.match(/"retryDelay":\s*"([0-9.]+)s"/i);
+            if (match && match[1]) {
+              waitMs = Math.ceil(parseFloat(match[1]) * 1000) + 1500;
+            } else {
+              waitMs = (attempt + 1) * 15000;
+            }
+
+            console.warn(
+              `[ingest-document] 429 Rate limit hit on batch ${batchIdx + 1}. Sleeping ${Math.round(waitMs / 1000)}s before retry (attempt ${attempt + 1}/${MAX_RETRIES})...`
+            );
+            await new Promise((resolve) => setTimeout(resolve, waitMs));
+            continue;
+          }
+
+          throw new Error(`Failed to embed batch ${batchIdx + 1}: ${errMsg}`);
+        }
+      }
+
+      for (let i = 0; i < batchChunks.length; i++) {
+        const globalIdx = start + i;
+        recordsToInsert.push({
+          document_id: docId,
+          chunk_index: globalIdx,
+          content: batchChunks[i],
+          embedding: batchEmbeddings[i].values,
+        });
+      }
+
+      // Pacing pause between batches (4.5s) to guarantee token usage stays under 30k tokens/min on Free Tier
+      if (batchIdx < numBatches - 1) {
+        console.log(`[ingest-document] Pausing ${BATCH_PAUSE_MS}ms before batch ${batchIdx + 2} to respect token limits...`);
+        await new Promise((resolve) => setTimeout(resolve, BATCH_PAUSE_MS));
+      }
     }
-    console.log(`[ingest-document] All ${recordsToInsert.length} embeddings computed successfully.`);
+    console.log(`[ingest-document] All ${recordsToInsert.length} embeddings computed successfully via batchEmbedContents.`);
 
-    // Clean existing chunks for idempotency on retries
+    // 8. Clean existing chunks for idempotency on retries
     console.log(`[ingest-document] Clearing existing chunks for document ${docId}...`);
     await supabase.from("document_chunks").delete().eq("document_id", docId);
 
-    // 7. Insert vector chunks into PostgreSQL document_chunks table
-    console.log(`[ingest-document] Saving ${recordsToInsert.length} vector records to "document_chunks"...`);
-    const { error: insertError } = await supabase.from("document_chunks").insert(recordsToInsert);
-    if (insertError) {
-      throw new Error(`Failed to save document chunks: ${insertError.message}`);
-    }
-    console.log(`[ingest-document] Vector chunks saved successfully in database.`);
+    // 9. Insert vector chunks into PostgreSQL document_chunks table in groups of 100
+    const numInsertGroups = Math.ceil(recordsToInsert.length / INSERT_GROUP_SIZE);
+    console.log(`[ingest-document] Saving ${recordsToInsert.length} vector records to "document_chunks" across ${numInsertGroups} group(s)...`);
 
-    // 8. Mark document as COMPLETED
+    for (let g = 0; g < numInsertGroups; g++) {
+      const gStart = g * INSERT_GROUP_SIZE;
+      const gEnd = Math.min(gStart + INSERT_GROUP_SIZE, recordsToInsert.length);
+      const groupRecords = recordsToInsert.slice(gStart, gEnd);
+
+      const { error: insertError } = await supabase
+        .from("document_chunks")
+        .insert(groupRecords);
+
+      if (insertError) {
+        throw new Error(`Failed to save document chunks (group ${g + 1}/${numInsertGroups}): ${insertError.message}`);
+      }
+    }
+    console.log(`[ingest-document] All vector chunks saved successfully in database.`);
+
+    // 10. Mark document as COMPLETED
     console.log(`[ingest-document] Updating document ${docId} status to COMPLETED...`);
     const { error: completeError } = await supabase
       .from("documents")

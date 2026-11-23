@@ -2,7 +2,6 @@ export type DocumentStatus = 'PENDING_UPLOAD' | 'UPLOADING' | 'PROCESSING' | 'CO
 
 export type AllowedMimeType = 
   | 'application/pdf'
-  | 'application/msword'
   | 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
   | 'text/plain';
 

@@ -4,6 +4,7 @@ export interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   title: string;
+  actions?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -11,6 +12,7 @@ export const Modal: React.FC<ModalProps> = ({
   isOpen,
   onClose,
   title,
+  actions,
   children
 }) => {
   useEffect(() => {
@@ -36,14 +38,19 @@ export const Modal: React.FC<ModalProps> = ({
     >
       <div className="m-box">
         <div className="m-head">
-          <b id="mTitle">{title}</b>
-          <button
-            className="close"
-            onClick={onClose}
-            aria-label="Close modal"
-          >
-            &times;
-          </button>
+          <div className="m-head-title">
+            <b id="mTitle">{title}</b>
+          </div>
+          <div className="m-head-actions">
+            {actions}
+            <button
+              className="close"
+              onClick={onClose}
+              aria-label="Close modal"
+            >
+              &times;
+            </button>
+          </div>
         </div>
         <div className="m-body">
           {children}

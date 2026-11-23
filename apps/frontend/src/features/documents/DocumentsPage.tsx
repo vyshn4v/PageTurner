@@ -118,27 +118,14 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
     }
   }, [searchTerm]);
 
-  // Live polling: only runs when hasActiveProcessing is true
-  const hasActiveProcessing = docs.some(
-    (d) => d.status === 'PROCESSING' || d.status === 'PENDING_UPLOAD'
-  );
-
-  useEffect(() => {
-    if (!hasActiveProcessing) return;
-
-    const interval = setInterval(() => {
-      fetchDocuments(page, searchTerm);
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, [hasActiveProcessing, page, searchTerm, fetchDocuments]);
+  // Removed automatic polling in favor of the manual Refresh button
 
   const handleStartUpload = async (file: File) => {
     const ext = getExt(file.name);
-    const validExts = ['pdf', 'doc', 'docx', 'txt'];
+    const validExts = ['pdf', 'docx', 'txt'];
 
     if (!validExts.includes(ext)) {
-      showToastRef.current('Only PDF, DOC, DOCX and TXT files are allowed.', 'err');
+      showToastRef.current('Only PDF, DOCX and TXT files are allowed.', 'err');
       return;
     }
 
@@ -324,8 +311,48 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
 
   return (
     <section className="page active" id="page-docs">
-      <h1>Documents</h1>
-      <p className="sub">Upload files and select any completed document to ask questions about it.</p>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', gap: '16px' }}>
+        <div>
+          <h1 style={{ margin: 0 }}>Documents</h1>
+          <p className="sub" style={{ margin: '4px 0 0 0' }}>Upload files and select any completed document to ask questions about it.</p>
+        </div>
+        <button
+          type="button"
+          className="btn ghost"
+          id="refreshBtn"
+          aria-label="Refresh documents"
+          onClick={() => fetchDocuments(page, searchTerm)}
+          disabled={isLoading}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            fontSize: '13px',
+            cursor: isLoading ? 'default' : 'pointer',
+            padding: '7px 14px',
+            height: '36px',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            style={{
+              animation: isLoading ? 'spin 1s linear infinite' : 'none',
+            }}
+            aria-hidden="true"
+          >
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+          </svg>
+          <span>{isLoading ? 'Refreshing...' : 'Refresh'}</span>
+        </button>
+      </div>
 
       {/* Upload Dropzone */}
       <div
@@ -347,7 +374,7 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
         }}
       >
         <b>Upload a document</b>
-        <span>Drag and drop, or select a file. PDF, DOC, DOCX or TXT, up to 5 MB.</span>
+        <span>Drag and drop, or select a file. PDF, DOCX or TXT, up to 5 MB.</span>
         <div style={{ marginTop: '10px' }}>
           <button
             type="button"
@@ -403,7 +430,7 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
         <input
           type="file"
           ref={fileInputRef}
-          accept=".pdf,.doc,.docx,.txt"
+          accept=".pdf,.docx,.txt"
           hidden
           onChange={(e) => {
             const f = e.target.files?.[0];

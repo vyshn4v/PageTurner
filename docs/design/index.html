@@ -287,7 +287,7 @@ tr:last-child td{border-bottom:0}
     <section class="page active" id="page-docs">
       <h1>Documents</h1>
       <p class="sub">Select a completed document to ask questions about it.</p>
-      <div class="dropzone" id="drop"><b>Upload a document</b><span>Drag and drop, or select a file. PDF, DOC, DOCX or TXT, up to 5 MB.</span><br><br><button class="btn" id="uploadBtn">Upload</button><input type="file" id="file" accept=".pdf,.doc,.docx,.txt" hidden></div>
+      <div class="dropzone" id="drop"><b>Upload a document</b><span>Drag and drop, or select a file. PDF, DOCX or TXT, up to 5 MB.</span><br><br><button class="btn" id="uploadBtn">Upload</button><input type="file" id="file" accept=".pdf,.docx,.txt" hidden></div>
       <div id="rows"></div>
       <div class="pager"><span id="count"></span><div id="pages"></div></div>
     </section>
@@ -441,7 +441,7 @@ function finish(d){ d.st = "COMPLETED"; render(); toast(`"${d.name}" is ready. S
 
 function startUpload(file){
   const ext = file.name.split(".").pop().toLowerCase();
-  if(!types[ext]) return toast("Only PDF, DOC, DOCX and TXT files are allowed.", "err");
+  if(!types[ext]) return toast("Only PDF, DOCX and TXT files are allowed.", "err");
   if(file.size >= MAX_BYTES) return toast("File must be smaller than 5 MB.", "err");
   if(busy()) return toast(BUSY_MSG, "err");
   if(replaceId){ const i = docs.findIndex(d => d.id === replaceId); if(i > -1) docs.splice(i, 1); replaceId = null; }

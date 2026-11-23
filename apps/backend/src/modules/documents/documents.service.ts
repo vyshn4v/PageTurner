@@ -17,7 +17,6 @@ import {
 
 const ALLOWED_MIME_TYPES = [
   'application/pdf',
-  'application/msword',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   'text/plain',
 ];
@@ -40,7 +39,7 @@ export class DocumentsService {
     // 2. MIME type validation
     if (!ALLOWED_MIME_TYPES.includes(dto.mimeType)) {
       throw new BadRequestException(
-        `Invalid file type. Allowed formats: PDF, DOC, DOCX, and TXT. Received: ${dto.mimeType}`
+        `Invalid file type. Allowed formats: PDF, DOCX, and TXT. Received: ${dto.mimeType}`
       );
     }
 
@@ -162,7 +161,7 @@ export class DocumentsService {
 
     // Set to PROCESSING and trigger serverless Edge Function ingestion
     const updated = await this.databaseService.updateDocumentStatus(docId, userId, 'PROCESSING');
-    this.triggerServerlessIngestion(doc).catch((err) => {
+    this.triggerServerlessIngestion(doc, true).catch((err) => {
       this.logger.error(`Error invoking edge function on retry: ${err.message}`);
     });
 
@@ -182,15 +181,36 @@ export class DocumentsService {
     return { success: deleted };
   }
 
-  private async triggerServerlessIngestion(doc: DocumentItem): Promise<void> {
+  private async triggerServerlessIngestion(doc: DocumentItem, isRetry = false): Promise<void> {
     try {
       const supabase = this.databaseService.getSupabaseClient();
-      const { error } = await supabase.functions.invoke('ingest-document', {
-        body: {
-          documentId: doc.id,
-          filePath: doc.filePath,
-          mimeType: doc.mimeType,
+      const pathTokens = doc.filePath ? doc.filePath.split('/') : [];
+
+      // Structure payload matching Supabase Storage objects webhook format
+      const storagePayload = {
+        type: isRetry ? 'RETRY' : 'INSERT',
+        table: 'objects',
+        schema: 'storage',
+        record: {
+          id: doc.id,
+          name: doc.filePath,
+          bucket_id: 'documents',
+          metadata: {
+            size: doc.sizeBytes,
+            mimetype: doc.mimeType,
+          },
+          path_tokens: pathTokens,
         },
+        old_record: null,
+        // Also provide top-level properties and retry flag
+        documentId: doc.id,
+        filePath: doc.filePath,
+        mimeType: doc.mimeType,
+        isRetry,
+      };
+
+      const { error } = await supabase.functions.invoke('ingest-document', {
+        body: storagePayload,
       });
 
       if (error) {

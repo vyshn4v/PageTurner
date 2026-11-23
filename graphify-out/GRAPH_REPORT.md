@@ -1,41 +1,41 @@
 # Graph Report - Private Document Assistant (RAG)  (2026-11-23)
 
 ## Corpus Check
-- 291 files · ~297,803 words
+- 291 files · ~298,599 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: .example 1, (none) 1, .css 1)
 
 ## Summary
-- 2872 nodes · 3191 edges · 262 communities (244 shown, 18 thin omitted)
+- 2884 nodes · 3176 edges · 251 communities (243 shown, 8 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 64 edges (avg confidence: 0.85)
 - Token cost: 1,250 input · 420 output
 
 ## Graph Freshness
-- Built from commit: `f0fc9ed4`
+- Built from commit: `e5a08784`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- App Domain
+- apiRequest
 - AuthService
 - DatabaseService Domain
 - Performance
-- auth.controller.ts
+- documents.service.ts
 - dependencies Domain
 - AuthenticatedRequest Domain
 - tsconfig.baseon Domain
 - auth.service.ts
 - projecton Domain
-- devDependencies
+- package.json
 - AppModule Domain
-- @supabase/supabase-js
-- AuthController
+- react
+- app.module.ts
 - JavaScript
 - projecton Domain
 - Forms
 - Companion policies (deploy in parallel)
 - docker-compose.yml Domain
-- package.json
+- shared-types/src/index.ts
 - nxon Domain
 - Dos and Don'ts
 - Dos and Don'ts
@@ -44,25 +44,22 @@
 - tsconfig.appon Domain
 - scripts Domain
 - Detailed Guidelines
-- tsconfigon Domain
+- tsconfig.base.json
 - Private Document Assistan Domain
-- tsconfigon Domain
+- ChatDrawer.tsx
 - Dark mode
-- vite.config Domain
 - packageon Domain
 - packageon Domain
-- tsconfigon Domain
+- App.tsx
 - How to implement
 - CSS: Modern Architecture
 - How to implement
 - Build a popup menu
 - Agentic JavaScript Tools
 - Nx Monorepo Architecture Domain
-- @langchain/google-genai@^ Domain
 - Guidelines
-- @nestjs/platform-express@ Domain
 - Implementation with `<dialog>`
-- pg@^8.23.1 Domain
+- DocumentsPage.tsx
 - How to implement
 - Using and managing icons
 - Fallback strategies
@@ -117,7 +114,6 @@
 - Enable interactive HTML content in 3D scenes
 - Precise Text Alignment
 - Compiling C and C++ to WebAssembly with Emscripten
-- RedisService
 - Accessibility Coding Guidelines
 - Implementation
 - How to implement
@@ -251,7 +247,6 @@
 - Schedule Tasks By Priority
 - Theming browser-generated UI
 - Customize the color or thickness of a scrollbar
-- .forgotPassword
 - Q: How does document upload and concurrency work?
 - 12. Modals and Native Dialogs
 - 7. Forms and Input Controls
@@ -270,37 +265,30 @@
 - Accessible generated content
 - Anchor Positioning Tab Underline
 - Platform Controls Dismiss Dialog
-- paths
-- jest@^29.7.0
-- @nx/vite@20.4.4
-- ts-jest@^29.2.5
-- ts-node@^10.9.2
-- @types/pg@^8.23.1
-- typescript@^5.7.3
 
 ## God Nodes (most connected - your core abstractions)
 1. `DatabaseService` - 31 edges
 2. `@nestjs/common` - 25 edges
 3. `compilerOptions` - 23 edges
-4. `DocumentItem` - 22 edges
-5. `How to implement` - 22 edges
-6. `react` - 21 edges
-7. `How to implement` - 20 edges
-8. `AuthService` - 19 edges
-9. `RedisService` - 18 edges
-10. `UserProfile` - 17 edges
+4. `How to implement` - 22 edges
+5. `react` - 21 edges
+6. `How to implement` - 20 edges
+7. `AuthService` - 19 edges
+8. `RedisService` - 18 edges
+9. `AuthController` - 15 edges
+10. `UserProfile` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `AuthState` --references--> `UserProfile`  [EXTRACTED]
-  apps/frontend/src/stores/auth.store.ts → libs/shared-types/src/auth.types.ts
-- `StoredUser` --inherits--> `UserProfile`  [EXTRACTED]
-  apps/backend/src/modules/database/database.service.ts → libs/shared-types/src/auth.types.ts
 - `AuthenticatedRequest` --references--> `UserProfile`  [EXTRACTED]
   apps/backend/src/modules/documents/documents.controller.ts → libs/shared-types/src/auth.types.ts
 - `AuthenticatedRequest` --references--> `UserProfile`  [EXTRACTED]
   apps/backend/src/modules/rag/rag.controller.ts → libs/shared-types/src/auth.types.ts
+- `AuthState` --references--> `UserProfile`  [EXTRACTED]
+  apps/frontend/src/stores/auth.store.ts → libs/shared-types/src/auth.types.ts
 - `ChatDrawerProps` --references--> `DocumentItem`  [EXTRACTED]
   apps/frontend/src/features/chat/ChatDrawer.tsx → libs/shared-types/src/document.types.ts
+- `LoginPage()` --calls--> `Button()`  [EXTRACTED]
+  apps/frontend/src/features/auth/LoginPage.tsx → libs/ui-components/src/Button.tsx
 
 ## Import Cycles
 - None detected.
@@ -308,59 +296,59 @@
 ## Hyperedges (group relationships)
 - **Full-Stack Implementation Phases** — docs_implementation_plan_phase_1, docs_implementation_plan_phase_2, docs_implementation_plan_phase_3, docs_implementation_plan_phase_4 [EXTRACTED 1.00]
 
-## Communities (262 total, 18 thin omitted)
+## Communities (251 total, 8 thin omitted)
 
-### Community 0 - "App Domain"
-Cohesion: 0.07
-Nodes (44): App(), ChatDrawer, ChooseNewPasswordPage, DocumentsPage, LoginPage, ProfilePage, RegisterPage, ResetPasswordPage (+36 more)
+### Community 0 - "apiRequest"
+Cohesion: 0.28
+Nodes (12): ResetPasswordPage(), ResetPasswordPageProps, RegisterPage(), RegisterPageProps, ForgotPasswordPage(), ForgotPasswordPageProps, ProfilePage(), ProfilePageProps (+4 more)
 
 ### Community 1 - "AuthService"
-Cohesion: 0.13
-Nodes (8): AuthService, AuthSessionResponse, LoginDto, RegisterDto, ResendOtpDto, ResetPasswordDto, UpdateProfileDto, VerifyOtpDto
+Cohesion: 0.07
+Nodes (16): AuthController, AuthService, AuthenticatedRequest, AuthenticatedRequest, RedisService, AuthState, AuthSessionResponse, ChangePasswordDto (+8 more)
 
 ### Community 2 - "DatabaseService Domain"
-Cohesion: 0.08
-Nodes (14): DatabaseService, DocumentsController, ALLOWED_MIME_TYPES, DocumentsService, ChatDrawerProps, DocumentsPageProps, LocalDocItem, AllowedMimeType (+6 more)
+Cohesion: 0.09
+Nodes (8): DocumentsController, DocumentsService, AllowedMimeType, DocumentListQuery, DocumentStatus, PaginatedDocumentsResponse, RequestUploadDto, RequestUploadResponse
 
 ### Community 3 - "Performance"
 Cohesion: 0.05
 Nodes (42): Code Examples, Code Examples, Code Examples, Code Examples, Code Examples, Code Examples, Code Examples, Code Examples (+34 more)
 
-### Community 4 - "auth.controller.ts"
-Cohesion: 0.36
-Nodes (5): JwtAuthGuard, AuthenticatedRequest, AuthenticatedRequest, UserProfile, @nestjs/passport
-
 ### Community 5 - "dependencies Domain"
-Cohesion: 0.06
-Nodes (32): dependencies, bullmq@^5.34.10, class-transformer@^0.5.1, class-validator@^0.14.1, @google/generative-ai@^0.21.0, ioredis@^5.4.2, @langchain/core@^0.3.37, @langchain/langgraph@^0.2.45 (+24 more)
+Cohesion: 0.05
+Nodes (43): dependencies, bcrypt@^5.1.1, bullmq@^5.34.10, class-transformer@^0.5.1, class-validator@^0.14.1, ioredis@^5.4.2, @langchain/core@^0.3.37, @langchain/google-genai@^0.1.8 (+35 more)
 
 ### Community 6 - "AuthenticatedRequest Domain"
-Cohesion: 0.12
-Nodes (7): RagController, RagModule, RagService, RagState, AskQuestionDto, AskQuestionResponse, ChatMessage
+Cohesion: 0.09
+Nodes (7): JwtAuthGuard, RagController, RagModule, RagService, RagState, @google/generative-ai@^0.21.0, @google/generative-ai
 
 ### Community 7 - "tsconfig.baseon Domain"
-Cohesion: 0.09
-Nodes (22): compilerOptions, alwaysStrict, baseUrl, emitDecoratorMetadata, esModuleInterop, experimentalDecorators, forceConsistentCasingInFileNames, lib (+14 more)
+Cohesion: 0.08
+Nodes (25): compilerOptions, alwaysStrict, baseUrl, emitDecoratorMetadata, esModuleInterop, experimentalDecorators, forceConsistentCasingInFileNames, lib (+17 more)
 
 ### Community 8 - "auth.service.ts"
-Cohesion: 0.10
-Nodes (17): AuthModule, JwtPayload, EnvironmentVariables, validateEnvironment(), DatabaseModule, StoredUser, DocumentsModule, MailModule (+9 more)
+Cohesion: 0.11
+Nodes (12): JwtPayload, JwtStrategy, DatabaseService, StoredUser, EmailJobData, MailService, bcrypt, @nestjs/common (+4 more)
 
 ### Community 9 - "projecton Domain"
 Cohesion: 0.08
 Nodes (25): executor, options, outputs, name, assets, buildTarget, jestConfig, main (+17 more)
 
-### Community 10 - "devDependencies"
-Cohesion: 0.07
-Nodes (28): devDependencies, @nestjs/testing@^10.4.22, nx@20.4.4, @nx/js@20.4.4, @nx/react@20.4.4, @nx/workspace@20.4.4, supertest@^7.0.0, @types/jest@^29.5.14 (+20 more)
+### Community 10 - "package.json"
+Cohesion: 0.05
+Nodes (55): devDependencies, jest@^29.7.0, @nestjs/testing@^10.4.22, nx@20.4.4, @nx/js@20.4.4, @nx/nest@20.4.4, @nx/react@20.4.4, @nx/vite@20.4.4 (+47 more)
 
 ### Community 11 - "AppModule Domain"
 Cohesion: 0.14
 Nodes (9): AppModule, AllExceptionsFilter, TransformInterceptor, bootstrap(), ApiResponse, @nestjs/core@^10.4.15, rxjs@^7.8.1, @nestjs/core (+1 more)
 
-### Community 13 - "AuthController"
-Cohesion: 0.16
-Nodes (3): AuthController, JwtStrategy, ChangePasswordDto
+### Community 12 - "react"
+Cohesion: 0.12
+Nodes (10): AuthLayoutProps, BadgeProps, BadgeVariant, ButtonProps, CardProps, InputProps, ModalProps, PageLoaderProps (+2 more)
+
+### Community 13 - "app.module.ts"
+Cohesion: 0.11
+Nodes (9): AuthModule, EnvironmentVariables, validateEnvironment(), DatabaseModule, DocumentsModule, MailModule, RedisModule, @nestjs/throttler@^6.3.0 (+1 more)
 
 ### Community 14 - "JavaScript"
 Cohesion: 0.05
@@ -382,9 +370,9 @@ Nodes (31): 1.1 Secure Contexts, 1.2 Avoid Dangerous DOM Sinks, 1.3 Secure Cooki
 Cohesion: 0.12
 Nodes (15): interval, retries, test, timeout, command, container_name, healthcheck, image (+7 more)
 
-### Community 19 - "package.json"
-Cohesion: 0.11
-Nodes (17): lucide-react@^0.475.0, nodemailer@^6.9.16, passport@^0.7.0, @nx/nest@20.4.4, @types/bcrypt@^5.0.2, @types/express@^5.0.0, @types/node@^22.10.7, name (+9 more)
+### Community 19 - "shared-types/src/index.ts"
+Cohesion: 0.26
+Nodes (7): LoginPage(), LoginPageProps, VerifyEmailPage(), VerifyEmailPageProps, initialSession, storageMock, useAuthStore
 
 ### Community 20 - "nxon Domain"
 Cohesion: 0.15
@@ -418,25 +406,21 @@ Nodes (10): scripts, build, dev, dev:backend, dev:frontend, lint, redis:down, re
 Cohesion: 0.07
 Nodes (29): 1. Data Minimization and Purpose Limitation, 2. Transparency and Trust, 3. Security and Data Handling for Privacy, 4. Third-Party Audits and Mitigations, 5. Privacy-Preserving Headers, 6. Fingerprinting and User-Agent Reduction, 7. Data Rights and User Control, Code Examples: (+21 more)
 
-### Community 28 - "tsconfigon Domain"
-Cohesion: 0.29
-Nodes (6): compilerOptions, jsx, module, moduleResolution, extends, include
+### Community 28 - "tsconfig.base.json"
+Cohesion: 0.11
+Nodes (15): compilerOptions, module, moduleResolution, extends, include, compilerOptions, jsx, module (+7 more)
 
 ### Community 29 - "Private Document Assistan Domain"
 Cohesion: 0.22
 Nodes (8): Private Document Assistant (RAG), Interactive UI Reference Prototype, Evaluator-Optimizer RAG Loop, Phase 1: Authentication & Redis Security, Phase 2: Document Ingestion & Concurrency, Phase 3: Serverless Ingestion & LangGraph RAG, Phase 4: UI Primitives & Route Code-Splitting, UI Design Specification
 
-### Community 30 - "tsconfigon Domain"
-Cohesion: 0.33
-Nodes (5): compilerOptions, module, moduleResolution, extends, include
+### Community 30 - "ChatDrawer.tsx"
+Cohesion: 0.29
+Nodes (5): ChatDrawerProps, AskQuestionDto, AskQuestionResponse, ChatMessage, DocumentItem
 
 ### Community 31 - "Dark mode"
 Cohesion: 0.07
 Nodes (24): 1. Declare supported schemes in HTML, 2. Apply page-wide color scheme to CSS :root or html, 3. Define light and dark color tokens, 4. Varying images for light and dark mode, Alternative: one custom property per image, Dark mode, Fallback strategies, Fallbacks & browser support for accent-color (+16 more)
-
-### Community 32 - "vite.config Domain"
-Cohesion: 0.33
-Nodes (4): vite@^5.4.11, @vitejs/plugin-react@^4.3.4, vite, @vitejs/plugin-react
 
 ### Community 33 - "packageon Domain"
 Cohesion: 0.40
@@ -446,9 +430,9 @@ Nodes (4): main, name, types, version
 Cohesion: 0.40
 Nodes (4): main, name, types, version
 
-### Community 35 - "tsconfigon Domain"
-Cohesion: 0.33
-Nodes (4): exclude, extends, files, references
+### Community 35 - "App.tsx"
+Cohesion: 0.28
+Nodes (10): App(), ChatDrawer, ChooseNewPasswordPage, DocumentsPage, LoginPage, ProfilePage, RegisterPage, ResetPasswordPage (+2 more)
 
 ### Community 36 - "How to implement"
 Cohesion: 0.08
@@ -477,6 +461,10 @@ Nodes (20): Accessibility, Accessible name and initial focus, Backdrop and styli
 ### Community 45 - "Implementation with `<dialog>`"
 Cohesion: 0.11
 Nodes (18): 1. Markup, 2. Styles, 3. Open and close the drawer, 4. Detect open and closed state, 5. Wire up the trigger and dismissal handlers, Backdrop fade fallback (no `animation-timeline` support):, Build the swipe surface with scroll snap, Choose the drawer element (+10 more)
+
+### Community 46 - "DocumentsPage.tsx"
+Cohesion: 0.36
+Nodes (6): DocumentsPage(), DocumentsPageProps, LocalDocItem, FilePreviewModal(), FilePreviewModalProps, Modal()
 
 ### Community 47 - "How to implement"
 Cohesion: 0.11
@@ -1282,29 +1270,25 @@ Nodes (3): Creating a stagger animation, Fallback strategies, Stagger animations
 Cohesion: 0.50
 Nodes (3): Fallback strategies, Persistent Top Layer UI, Reparenting open top-layer elements
 
-### Community 255 - "paths"
-Cohesion: 0.67
-Nodes (3): paths, @workspace/shared-types, @workspace/ui-components
-
 ## Knowledge Gaps
 - **5 isolated node(s):** `Evaluator-Optimizer RAG Loop`, `Phase 1: Authentication & Redis Security`, `Phase 4: UI Primitives & Route Code-Splitting`, `Interactive UI Reference Prototype`, `Nx Monorepo Architecture`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1915 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1929 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `scripts` connect `scripts Domain` to `package.json`?**
+- **Why does `compilerOptions` connect `tsconfig.baseon Domain` to `tsconfig.base.json`?**
   _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **What connects `Evaluator-Optimizer RAG Loop`, `Phase 1: Authentication & Redis Security`, `Phase 4: UI Primitives & Route Code-Splitting` to the rest of the system?**
   _5 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `App Domain` be split into smaller, more focused modules?**
-  _Cohesion score 0.0684931506849315 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `App Domain` to `package.json`, `dependencies Domain`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `AuthService` be split into smaller, more focused modules?**
-  _Cohesion score 0.12941176470588237 - nodes in this community are weakly interconnected._
-- **Why does `@nestjs/common` connect `auth.service.ts` to `DatabaseService Domain`, `auth.controller.ts`, `dependencies Domain`, `AuthenticatedRequest Domain`, `AppModule Domain`, `package.json`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
+  _Cohesion score 0.06915113871635611 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `react` to `apiRequest`, `App.tsx`, `dependencies Domain`, `package.json`, `DocumentsPage.tsx`, `shared-types/src/index.ts`, `ChatDrawer.tsx`?**
+  _High betweenness centrality (0.003) - this node is a cross-community bridge._
 - **Should `DatabaseService Domain` be split into smaller, more focused modules?**
-  _Cohesion score 0.08215488215488216 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09291521486643438 - nodes in this community are weakly interconnected._
+- **Why does `@nestjs/common` connect `auth.service.ts` to `AuthService`, `documents.service.ts`, `dependencies Domain`, `AuthenticatedRequest Domain`, `package.json`, `AppModule Domain`, `app.module.ts`?**
+  _High betweenness centrality (0.003) - this node is a cross-community bridge._
+- **Should `Performance` be split into smaller, more focused modules?**
+  _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._

@@ -65,7 +65,7 @@ The look is the same as the reference screenshot: dark navy sidebar, white conte
  
 ### Documents page
 1. Title "Documents" with a short line below it.
-2. Upload box with a dashed border. Upload button, drag and drop, and the line "PDF, DOC, DOCX or TXT, up to 5 MB".
+2. Upload box with a dashed border. Upload button, drag and drop, and the line "PDF, DOCX or TXT, up to 5 MB".
 3. List of document cards, 5 per page.
 4. Pagination bar at the bottom: "Showing 1–5 of 12", previous and next arrows, and page numbers.
 ### Document card
@@ -126,7 +126,7 @@ Short messages appear at the bottom center of the screen for 4 seconds. Red for 
  
 ## 6. Upload behavior
  
-- Allowed types: PDF, DOC, DOCX, TXT. Size must be under 5 MB.
+- Allowed types: PDF, DOCX, TXT. Size must be under 5 MB.
 - Only one document can be uploading or processing at a time. A second upload shows: "Another document is currently being processed. Please wait for it to complete."
 - A new upload appears at the top of the list and clears the search box.
 - Chat, search and profile keep working while a document processes.

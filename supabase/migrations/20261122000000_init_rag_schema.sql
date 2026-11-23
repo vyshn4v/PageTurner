@@ -69,6 +69,8 @@ BEGIN
     JOIN documents d ON d.id = dc.document_id
     WHERE dc.document_id = p_document_id
       AND d.user_id = p_user_id
+      AND dc.embedding IS NOT NULL
+      AND d.status = 'COMPLETED'
     ORDER BY dc.embedding <=> p_query_embedding
     LIMIT p_match_count;
 END;

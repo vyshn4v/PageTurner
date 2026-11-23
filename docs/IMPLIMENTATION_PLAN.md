@@ -71,7 +71,6 @@ This project is an enterprise-grade, full-stack **Private Document Assistant (RA
   - **File Size:** Must be `< 5 MB` (Strict limit).
   - **MIME Types:** Restricted to:
     - `application/pdf` (.pdf)
-    - `application/msword` (.doc)
     - `application/vnd.openxmlformats-officedocument.wordprocessingml.document` (.docx)
     - `text/plain` (.txt)
   - **User Authentication:** Valid JWT Bearer token required.

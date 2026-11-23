@@ -72,9 +72,9 @@
     "semantic_hash": "6dbc6eebf30ef36edec5b0af4433c5eb"
   },
   "apps/backend/src/modules/config/env.validation.ts": {
-    "mtime": 1795346776.642716,
-    "seen": 1795405868.4099915,
-    "ast_hash": "41acc4e1fc1ad5ec10d35200d3609434",
+    "mtime": 1795410120.2865322,
+    "seen": 1795410616.296114,
+    "ast_hash": "52fbbce2da52f2aa9bc74ce726ab8590",
     "semantic_hash": ""
   },
   "apps/backend/src/modules/database/database.module.ts": {
@@ -84,9 +84,9 @@
     "semantic_hash": "64dd7a7ca222c814a4a50d341acc46a4"
   },
   "apps/backend/src/modules/database/database.service.ts": {
-    "mtime": 1795346744.2940342,
-    "seen": 1795405868.4100895,
-    "ast_hash": "9d9282a72036375fb819b33dc12b767a",
+    "mtime": 1795408743.27403,
+    "seen": 1795409485.7468562,
+    "ast_hash": "ef61e939f0c1f9ced502873a9a4c272c",
     "semantic_hash": ""
   },
   "apps/backend/src/modules/documents/documents.controller.ts": {
@@ -108,9 +108,9 @@
     "semantic_hash": ""
   },
   "apps/backend/src/modules/documents/documents.service.ts": {
-    "mtime": 1795346346.2830565,
-    "seen": 1795405868.4102807,
-    "ast_hash": "4b2c5fa63e353d33100523aefcbff3b5",
+    "mtime": 1795408702.4759367,
+    "seen": 1795409485.747146,
+    "ast_hash": "4d253f3a43051681f13e5ff8adcfc2f8",
     "semantic_hash": ""
   },
   "apps/backend/src/modules/mail/mail.module.ts": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "apps/backend/src/modules/rag/rag.service.ts": {
-    "mtime": 1795377534.1193123,
-    "seen": 1795405868.4109793,
-    "ast_hash": "748a37498287cc08b05170d1d30897c5",
+    "mtime": 1795410316.9363923,
+    "seen": 1795410616.2972476,
+    "ast_hash": "67f9d3710e25dfcf4e7dc451e08601f8",
     "semantic_hash": ""
   },
   "apps/backend/src/modules/redis/redis.module.ts": {
@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "apps/frontend/src/features/documents/DocumentsPage.tsx": {
-    "mtime": 1795379168.6363657,
-    "seen": 1795405868.4125328,
-    "ast_hash": "61ae365492abcf1d2c350cb5e177fb71",
+    "mtime": 1795408894.55055,
+    "seen": 1795409485.7489302,
+    "ast_hash": "c1d5655bf658a4c6c85472993c005522",
     "semantic_hash": ""
   },
   "apps/frontend/src/features/documents/FilePreviewModal.tsx": {
@@ -318,10 +318,10 @@
     "semantic_hash": "2abb75e122ebf608785fc2c4d5eeee26"
   },
   "libs/shared-types/src/document.types.ts": {
-    "mtime": 1795341166.2309933,
-    "seen": 1795344370.9752433,
-    "ast_hash": "243a68ffc48c68da23f7f989d23f0cb7",
-    "semantic_hash": "243a68ffc48c68da23f7f989d23f0cb7"
+    "mtime": 1795408681.4714313,
+    "seen": 1795409485.7505095,
+    "ast_hash": "17faba9df8c827cddb7dd5ad55a85878",
+    "semantic_hash": ""
   },
   "libs/shared-types/src/index.ts": {
     "mtime": 1795340261.8143306,
@@ -408,9 +408,9 @@
     "semantic_hash": "a45b93a7bfb3390dd831453310f95c49"
   },
   "supabase/functions/ingest-document/index.ts": {
-    "mtime": 1795377514.1372678,
-    "seen": 1795405868.4162111,
-    "ast_hash": "f774c649dadf77f3bccb949c0e9ca065",
+    "mtime": 1795410439.8825502,
+    "seen": 1795410616.3016655,
+    "ast_hash": "971f67e62bdc3123b026b160c8354d84",
     "semantic_hash": ""
   },
   "supabase/migrations/20261122000000_init_rag_schema.sql": {
@@ -444,10 +444,10 @@
     "semantic_hash": "53bc0de91836c0ab3f1599063f21b96d"
   },
   "AGENTS.md": {
-    "mtime": 1795339248.5536313,
-    "seen": 1795344370.9752686,
-    "ast_hash": "b4891211b1cd1d1cf8eca455ec96c2a9",
-    "semantic_hash": "b4891211b1cd1d1cf8eca455ec96c2a9"
+    "mtime": 1795408963.120789,
+    "seen": 1795409485.7757165,
+    "ast_hash": "f14b55ed5a5099d5c62b8915d063daa3",
+    "semantic_hash": ""
   },
   "docs/DEVELOEPMENT_PRACTICE.md": {
     "mtime": 1795339368.6379356,
@@ -456,22 +456,22 @@
     "semantic_hash": "e18b72dfee5d9d0e51541e20093a0cb9"
   },
   "docs/IMPLIMENTATION_PLAN.md": {
-    "mtime": 1795344772.0548656,
-    "seen": 1795405868.417396,
-    "ast_hash": "20ae31d723d94736417e6ee84af960cc",
+    "mtime": 1795408951.9928868,
+    "seen": 1795409485.7759116,
+    "ast_hash": "7009f05934725b6115d9822e3f829416",
     "semantic_hash": ""
   },
   "docs/UI_IMPLIMENTATION_PLAN.md": {
-    "mtime": 1795339365.5703485,
-    "seen": 1795344370.9752722,
-    "ast_hash": "fd31a88bb654b1205439d23f1fc84e0a",
-    "semantic_hash": "fd31a88bb654b1205439d23f1fc84e0a"
+    "mtime": 1795409167.9361906,
+    "seen": 1795409485.7759135,
+    "ast_hash": "cf63039b9ceedf27ed713ff92d949dca",
+    "semantic_hash": ""
   },
   "docs/design/index.html": {
-    "mtime": 1795334652.6449735,
-    "seen": 1795344370.9752731,
-    "ast_hash": "a67b7a805a62408e36860b8548493ab2",
-    "semantic_hash": "a67b7a805a62408e36860b8548493ab2"
+    "mtime": 1795409356.6212754,
+    "seen": 1795409485.7759159,
+    "ast_hash": "ab16ac003fb37ac9b4ea2bb4b9157ae8",
+    "semantic_hash": ""
   },
   "skills-lock.json": {
     "mtime": 1795376563.3679345,

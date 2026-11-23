@@ -1,5 +1,4 @@
 {
-  "0": "App Domain",
   "2": "DatabaseService Domain",
   "5": "dependencies Domain",
   "6": "AuthenticatedRequest Domain",
@@ -12,16 +11,9 @@
   "24": "tsconfig.appon Domain",
   "25": "tsconfig.appon Domain",
   "26": "scripts Domain",
-  "28": "tsconfigon Domain",
   "29": "Private Document Assistan Domain",
-  "30": "tsconfigon Domain",
-  "32": "vite.config Domain",
   "33": "packageon Domain",
   "34": "packageon Domain",
-  "35": "tsconfigon Domain",
   "41": "Nx Monorepo Architecture Domain",
-  "42": "@langchain/google-genai@^ Domain",
-  "44": "@nestjs/platform-express@ Domain",
-  "46": "pg@^8.23.1 Domain",
   "56": "jest.config Domain"
 }

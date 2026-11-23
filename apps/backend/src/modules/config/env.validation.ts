@@ -17,6 +17,8 @@ export interface EnvironmentVariables {
   SUPABASE_ANON_KEY?: string;
   DATABASE_URL?: string;
   GEMINI_API_KEY: string;
+  GEMINI_EMBEDDING_MODEL?: string;
+  GEMINI_CHAT_MODEL?: string;
   DEMO_USER_EMAIL?: string;
   DEMO_USER_PASSWORD?: string;
 }
@@ -52,6 +54,8 @@ export function validateEnvironment(config: Record<string, unknown>): Environmen
     SUPABASE_PUBLISHABLE_KEY: (config.SUPABASE_PUBLISHABLE_KEY as string) || (config.SUPABASE_ANON_KEY as string) || '',
     DATABASE_URL: (config.DATABASE_URL as string) || '',
     GEMINI_API_KEY: (config.GEMINI_API_KEY as string) || '',
+    GEMINI_EMBEDDING_MODEL: (config.GEMINI_EMBEDDING_MODEL as string) || 'gemini-embedding-001',
+    GEMINI_CHAT_MODEL: (config.GEMINI_CHAT_MODEL as string) || 'gemini-1.5-flash',
     DEMO_USER_EMAIL: (config.DEMO_USER_EMAIL as string) || 'demo@assistant.local',
     DEMO_USER_PASSWORD: (config.DEMO_USER_PASSWORD as string) || 'DemoPass123!',
   };

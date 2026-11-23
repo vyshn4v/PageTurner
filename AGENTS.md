@@ -10,7 +10,7 @@ All detailed specifications and engineering practices are maintained under `/doc
 
 * 📘 **[docs/IMPLIMENTATION_PLAN.md](docs/IMPLIMENTATION_PLAN.md)**
   * **Phase 1:** Authentication (OAuth, Email/Password), Redis OTP (5-min expiry), BullMQ email queues, rate limiting, and 1-click demo login.
-  * **Phase 2:** Document upload UI, server-side metadata validation (<5MB, PDF/DOC), presigned direct-to-Supabase URLs, background progress, and single-concurrency lock (1 process at a time).
+  * **Phase 2:** Document upload UI, server-side metadata validation (<5MB, PDF/DOCX/TXT), presigned direct-to-Supabase URLs, background progress, and single-concurrency lock (1 process at a time).
   * **Phase 3:** Serverless Edge extraction (`unpdf`/`mammoth`), Google Gemini embeddings, PostgreSQL `pgvector`, and LangGraph Evaluator-Optimizer RAG loop (2–3 iterations).
   * **Phase 4:** Reusable UI component library (`libs/ui-components`) and route-based code splitting (`React.lazy` + `Suspense`).
   * **Infrastructure:** PostgreSQL + `pgvector` schema, Terraform IaC, and complete `.env` configuration catalog.

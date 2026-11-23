@@ -51,14 +51,42 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
   const isPdf = ext === 'pdf' || mimeType === 'application/pdf';
   const isTxt = ext === 'txt' || mimeType.includes('text');
 
+  // Format PDF URL with standard open parameters to fit width and show controls
+  const pdfViewerUrl = React.useMemo(() => {
+    if (!objectUrl) return '';
+    if (objectUrl.includes('#')) return objectUrl;
+    return `${objectUrl}#toolbar=1&navpanes=0&view=FitH`;
+  }, [objectUrl]);
+
+  const headerActions = objectUrl ? (
+    <a
+      href={objectUrl}
+      target="_blank"
+      rel="noreferrer"
+      className="btn ghost modal-open-tab"
+      title="Open original file in new tab"
+    >
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        <polyline points="15 3 21 3 21 9" />
+        <line x1="10" y1="14" x2="21" y2="3" />
+      </svg>
+      <span>Open in tab</span>
+    </a>
+  ) : null;
+
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={filename}>
+    <Modal isOpen={isOpen} onClose={onClose} title={filename} actions={headerActions}>
       {isPdf && objectUrl && (
-        <iframe src={objectUrl} title={filename} style={{ width: '100%', height: '520px', border: 'none' }} />
+        <iframe
+          src={pdfViewerUrl}
+          title={filename}
+          className="pdf-preview-iframe"
+        />
       )}
 
       {isTxt && (
-        <pre style={{ maxHeight: '520px', overflow: 'auto', whiteSpace: 'pre-wrap', fontFamily: 'monospace' }}>
+        <pre className="txt-preview-content">
           {textContent || 'Loading text preview...'}
         </pre>
       )}

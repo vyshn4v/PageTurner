@@ -133,4 +133,44 @@ describe('RagService (LangGraph Evaluator-Optimizer Loop)', () => {
       })
     ).rejects.toThrow();
   });
+
+  it('should stream real-time events (searching, generating, evaluating, finalizing, complete) via SSE generator', async () => {
+    const userId = 'tenant_user_rag_stream';
+    const docId = 'doc_security_stream_001';
+
+    mockDocs.set(docId, {
+      id: docId,
+      userId,
+      filename: 'Security Policy.pdf',
+      filePath: `${userId}/123_Security_Policy.pdf`,
+      mimeType: 'application/pdf',
+      sizeBytes: 1024 * 1024,
+      status: 'COMPLETED',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    });
+
+    const events: Array<{ event: string; data: any }> = [];
+    for await (const chunk of ragService.askQuestionStream(docId, userId, {
+      question: 'What are the retention rules?',
+    })) {
+      events.push(chunk);
+    }
+
+    const eventNames = events.map((e) => e.event);
+    expect(eventNames).toContain('status');
+    expect(eventNames).toContain('token');
+    expect(eventNames).toContain('complete');
+
+    const statusSteps = events.filter((e) => e.event === 'status').map((e) => e.data.step);
+    expect(statusSteps).toContain('searching');
+    expect(statusSteps).toContain('generating');
+    expect(statusSteps).toContain('evaluating');
+    expect(statusSteps).toContain('finalizing');
+
+    const completeEvent = events.find((e) => e.event === 'complete');
+    expect(completeEvent).toBeDefined();
+    expect(completeEvent?.data.answer).toContain('Vendor management must be audited annually');
+    expect(completeEvent?.data.evaluationScore).toBeGreaterThanOrEqual(4);
+  });
 });
