@@ -290,7 +290,7 @@ serve(async (req) => {
 
     // Fail early if document exceeds wall-clock execution capacity
     if (chunks.length > MAX_CHUNKS) {
-      throw new Error(`Document too large (${chunks.length} chunks, max ${MAX_CHUNKS}). Please upload a smaller file.`);
+      throw new Error(`Document exceeds the demo size limit (approx. 20–25 pages). Please upload a smaller or shorter document.`);
     }
 
     // 7. Generate 768-dimensional embeddings using batchEmbedContents with retry backoff & 4.5s pacing

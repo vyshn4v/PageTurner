@@ -212,7 +212,7 @@ export const ChatDrawer: React.FC<ChatDrawerProps> = ({
       id: botMsgId,
       sender: 'assistant',
       text: '',
-      status: 'Searching document context with pgvector embeddings...',
+      status: 'Searching document context...',
       step: 'searching',
       isStreaming: true,
       timestamp: new Date().toISOString(),

@@ -16,6 +16,7 @@ interface LocalDocItem extends DocumentItem {
 
 const PAGE_SIZE = 5;
 const MAX_BYTES = 5 * 1024 * 1024;
+const TWO_MINUTES_MS = 2 * 60 * 1000;
 const BUSY_MSG = 'Another document is currently being processed. Please wait for it to complete.';
 
 export const DocumentsPage: React.FC<DocumentsPageProps> = ({
@@ -31,11 +32,27 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
   const [isDragOver, setIsDragOver] = useState(false);
   const [previewDoc, setPreviewDoc] = useState<{ filename: string; mimeType: string; url: string } | null>(null);
   const [expandedErrorDocIds, setExpandedErrorDocIds] = useState<Record<string, boolean>>({});
+  const [currentTime, setCurrentTime] = useState(() => Date.now());
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(Date.now());
+    }, 10000);
+    return () => clearInterval(timer);
+  }, []);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const replaceTargetId = useRef<string | null>(null);
   const showToastRef = useRef(showToast);
   showToastRef.current = showToast;
+
+  const isTakingMoreThan2Min = useCallback(
+    (doc: DocumentItem) => {
+      const createdTime = new Date(doc.createdAt).getTime();
+      if (isNaN(createdTime)) return false;
+      return currentTime - createdTime >= TWO_MINUTES_MS;
+    },
+    [currentTime]
+  );
 
   const formatSize = (bytes: number) => {
     if (bytes < 1048576) {
@@ -71,8 +88,15 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
   };
 
   const isBusy = useCallback(() => {
-    return docs.some((d) => d.status === 'UPLOADING' || d.status === 'PROCESSING' || d.status === 'PENDING_UPLOAD');
-  }, [docs]);
+    return docs.some((d) => {
+      if (d.status === 'COMPLETED' || d.status === 'FAILED') return false;
+      const createdTime = new Date(d.createdAt).getTime();
+      if (!isNaN(createdTime) && currentTime - createdTime >= TWO_MINUTES_MS) {
+        return false;
+      }
+      return d.status === 'UPLOADING' || d.status === 'PROCESSING' || d.status === 'PENDING_UPLOAD';
+    });
+  }, [docs, currentTime]);
 
   // Completely stable fetchDocuments callback (zero external dependencies)
   const fetchDocuments = useCallback(async (pageNum: number, search: string) => {
@@ -137,17 +161,6 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
     if (isBusy()) {
       showToastRef.current(BUSY_MSG, 'err');
       return;
-    }
-
-    // If replacing an existing document, delete previous record first
-    if (replaceTargetId.current) {
-      const oldId = replaceTargetId.current;
-      replaceTargetId.current = null;
-      try {
-        await apiRequest(`/documents/${oldId}`, { method: 'DELETE' });
-      } catch {
-        // Continue upload even if previous delete failed
-      }
     }
 
     let uploadDocId = '';
@@ -274,11 +287,6 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
     }
   };
 
-  const handleReplace = (doc: LocalDocItem) => {
-    replaceTargetId.current = doc.id;
-    fileInputRef.current?.click();
-  };
-
   const handleDelete = async (doc: DocumentItem) => {
     if (!window.confirm(`Are you sure you want to delete "${doc.filename}"?`)) {
       return;
@@ -354,12 +362,28 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
         </button>
       </div>
 
+      {/* Demo Notice Banner */}
+      <div className="demo-notice-banner" role="status">
+        <div className="demo-notice-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+        </div>
+        <div className="demo-notice-content">
+          <strong className="demo-notice-title">Demo Notice:</strong>
+          <span className="demo-notice-text">
+            Only one document can be processed at a time. Please upload concise documents (text size up to ~20–25 pages or ~100,000 characters, under 5 MB file size). Very large documents cannot be processed due to demo capacity limits.
+          </span>
+        </div>
+      </div>
+
       {/* Upload Dropzone */}
       <div
         className={`dropzone ${isDragOver ? 'drag' : ''}`}
         id="drop"
         onClick={() => {
-          replaceTargetId.current = null;
           fileInputRef.current?.click();
         }}
         style={{ cursor: 'pointer' }}
@@ -383,7 +407,6 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
             title="Click or drag files here to upload"
             onClick={(e) => {
               e.stopPropagation();
-              replaceTargetId.current = null;
               fileInputRef.current?.click();
             }}
             style={{
@@ -485,59 +508,68 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
                   </div>
 
                   <div className="d-act">
-                    {doc.status === 'UPLOADING' && (
+                    {/* For any non-completed document delayed beyond 2 minutes, ONLY show Delete */}
+                    {isTakingMoreThan2Min(doc) && doc.status !== 'COMPLETED' ? (
                       <button
-                        className="pill"
-                        onClick={() => handleCancelUpload(doc)}
+                        className="pill red"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDelete(doc);
+                        }}
                       >
-                        Cancel
+                        Delete
                       </button>
-                    )}
-                    {doc.status === 'COMPLETED' && (
+                    ) : (
                       <>
-                        <button
-                          className="pill view"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleViewFile(doc);
-                          }}
-                        >
-                          View file
-                        </button>
-                        <button
-                          className="pill"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleDelete(doc);
-                          }}
-                        >
-                          Delete
-                        </button>
-                      </>
-                    )}
-                    {doc.status === 'FAILED' && (
-                      <>
-                        <button
-                          className="pill"
-                          onClick={() => handleReplace(doc)}
-                        >
-                          Replace
-                        </button>
-                        <button
-                          className="pill red"
-                          onClick={() => handleRetry(doc)}
-                        >
-                          &#8635; Retry
-                        </button>
-                        <button
-                          className="pill"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleDelete(doc);
-                          }}
-                        >
-                          Delete
-                        </button>
+                        {doc.status === 'UPLOADING' && (
+                          <button
+                            className="pill"
+                            onClick={() => handleCancelUpload(doc)}
+                          >
+                            Cancel
+                          </button>
+                        )}
+                        {doc.status === 'COMPLETED' && (
+                          <>
+                            <button
+                              className="pill view"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleViewFile(doc);
+                              }}
+                            >
+                              View file
+                            </button>
+                            <button
+                              className="pill"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleDelete(doc);
+                              }}
+                            >
+                              Delete
+                            </button>
+                          </>
+                        )}
+                        {doc.status === 'FAILED' && (
+                          <>
+                            <button
+                              className="pill red"
+                              onClick={() => handleRetry(doc)}
+                            >
+                              &#8635; Retry
+                            </button>
+                            <button
+                              className="pill"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleDelete(doc);
+                              }}
+                            >
+                              Delete
+                            </button>
+                          </>
+                        )}
                       </>
                     )}
                   </div>
@@ -557,7 +589,7 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
                 {doc.status === 'PROCESSING' && (
                   <div className="d-foot f-proc">
                     <span className="ic">&hellip;</span>
-                    Processing document content & generating embeddings. You can keep using the app.
+                    Processing document content. You can keep using the app.
                   </div>
                 )}
 

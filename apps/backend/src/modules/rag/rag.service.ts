@@ -161,7 +161,7 @@ export class RagService {
           step: 'searching',
           message:
             state.iteration === 1
-              ? 'Searching document context with pgvector embeddings...'
+              ? 'Searching document context...'
               : `Refining search context (iteration ${state.iteration})...`,
           iteration: state.iteration,
         },
@@ -276,17 +276,18 @@ export class RagService {
     const contextText = chunks.map((c, i) => `[Excerpt ${i + 1}]:\n${c.content}`).join('\n\n');
     return `You are a professional, accurate document assistant analyzing "${filename}".
 Answer the user's question STRICTLY and ONLY using the provided document excerpts.
-
-### Formatting & Structural Guidelines:
+### Behaviour & Ethics
 1. **Direct Answer First**: Begin with a clear, direct 1-2 sentence executive answer to the user's question.
-2. **Structured Sections & Bullet Points**:
+2. you must explain the answer question to the user that related to the doc and you other question will be ignore politly
+3. you must structure and classify the answer for the user for easy ux
+### Formatting & Structural Guidelines:
+1. **Structured Sections & Bullet Points**:
    - Organize detailed findings using clean Markdown formatting.
    - Use bold lead-ins for key terms or rules (e.g. "- **Annual Audits**: All vendors must...").
    - Use numbered lists for sequential steps, timelines, or procedures.
    - Use concise subheadings (###) if answering multiple facets of a question.
-3. **Specifics & Data**: Highlight metrics, deadlines, policies, or specific criteria using bold or inline code (e.g. \`365 days\`, \`Tier 1\`).
-4. **Groundedness**: Do NOT invent or extrapolate facts beyond what is explicitly stated in the context excerpts. If the excerpts do not contain enough details, clearly state: "The provided document does not contain sufficient information to answer this question."
-
+2. **Specifics & Data**: Highlight metrics, deadlines, policies, or specific criteria using bold or inline code (e.g. \`365 days\`, \`Tier 1\`).
+3. **Groundedness**: Do NOT invent or extrapolate facts beyond what is explicitly stated in the context excerpts. If the excerpts do not contain enough details, clearly state: "The provided document does not contain sufficient information to answer this question."
 Document Context:
 ${contextText}
 
