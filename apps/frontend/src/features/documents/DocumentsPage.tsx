@@ -129,19 +129,18 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
     }
   }, []);
 
-  // Fetch when page or searchTerm changes
-  useEffect(() => {
-    fetchDocuments(page, searchTerm);
-  }, [page, searchTerm, fetchDocuments]);
-
-  // When searchTerm changes, reset page to 1
+  // When searchTerm changes, reset page to 1; fetch documents on page or debounced searchTerm change
   const prevSearchRef = useRef(searchTerm);
   useEffect(() => {
     if (prevSearchRef.current !== searchTerm) {
       prevSearchRef.current = searchTerm;
-      setPage(1);
+      if (page !== 1) {
+        setPage(1);
+        return; // setPage(1) triggers re-render, which will call fetchDocuments(1, searchTerm)
+      }
     }
-  }, [searchTerm]);
+    fetchDocuments(page, searchTerm);
+  }, [page, searchTerm, fetchDocuments]);
 
   // Removed automatic polling in favor of the manual Refresh button
 

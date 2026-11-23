@@ -2,6 +2,7 @@ import { useState, Suspense, lazy, useCallback } from 'react';
 import { useAuthStore } from './stores/auth.store';
 import { PageLoader } from '@workspace/ui-components';
 import { DocumentItem } from '@workspace/shared-types';
+import { useDebounce } from './hooks/useDebounce';
 import './App.css';
 
 // Route-Based Code Splitting (React.lazy + Suspense)
@@ -21,6 +22,7 @@ export function App() {
   const [authEmail, setAuthEmail] = useState('');
   const [activePage, setActivePage] = useState<'docs' | 'profile'>('docs');
   const [globalSearch, setGlobalSearch] = useState('');
+  const debouncedSearch = useDebounce(globalSearch, 300);
   const [selectedDocForChat, setSelectedDocForChat] = useState<DocumentItem | null>(null);
 
   // Toast notification state
@@ -205,12 +207,19 @@ export function App() {
                 </svg>
                 <input
                   id="globalSearch"
+                  type="search"
                   placeholder="Search documents"
                   aria-label="Search documents"
                   value={globalSearch}
                   onChange={(e) => {
                     setGlobalSearch(e.target.value);
                     if (activePage !== 'docs') setActivePage('docs');
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      if (e.nativeEvent.isComposing || (e as any).keyCode === 229) return;
+                      e.preventDefault();
+                    }
                   }}
                 />
               </label>
@@ -224,7 +233,7 @@ export function App() {
               <Suspense fallback={<PageLoader message="Loading..." />}>
                 {activePage === 'docs' && (
                   <DocumentsPage
-                    searchTerm={globalSearch}
+                    searchTerm={debouncedSearch}
                     onSelectDocument={handleSelectDocument}
                     showToast={showToast}
                   />
