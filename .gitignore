@@ -23,3 +23,9 @@ Thumbs.db
 
 # Test Coverage
 coverage/
+
+# Supabase CLI temp
+supabase/.temp/
+
+# MCP artifacts
+.playwright-mcp/

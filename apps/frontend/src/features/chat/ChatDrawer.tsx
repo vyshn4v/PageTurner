@@ -44,7 +44,7 @@ export const ChatDrawer: React.FC<ChatDrawerProps> = ({
         {
           id: 'welcome',
           sender: 'assistant',
-          text: `Ask me anything about "${doc.filename}".`,
+          text: `Ask me anything about "${doc.filename}". Answers are strictly grounded in this document.`,
           timestamp: new Date().toISOString(),
         },
       ]);
@@ -150,13 +150,12 @@ export const ChatDrawer: React.FC<ChatDrawerProps> = ({
         timestamp: new Date().toISOString(),
       };
       setMessages((prev) => [...prev, botMsg]);
-    } catch {
-      // Fallback response for rapid offline exploration
+    } catch (err) {
+      const errorMsg = err instanceof Error ? err.message : 'Failed to query document';
       const botMsg: ChatMessage = {
-        id: `bot_${Date.now()}`,
+        id: `bot_err_${Date.now()}`,
         sender: 'assistant',
-        text: `According to "${doc.filename}", this policy specifies verified operational procedures, compliance standards, and risk mitigation requirements.`,
-        sourceCitation: `Source: ${doc.filename} (Section 2)`,
+        text: `Error: ${errorMsg}`,
         timestamp: new Date().toISOString(),
       };
       setMessages((prev) => [...prev, botMsg]);

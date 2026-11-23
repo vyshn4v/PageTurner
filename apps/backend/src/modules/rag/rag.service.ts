@@ -123,8 +123,11 @@ export class RagService {
     const supabase = this.databaseService.getSupabaseClient();
 
     try {
-      const embeddingModel = this.genAI.getGenerativeModel({ model: 'text-embedding-004' });
-      const embedResult = await embeddingModel.embedContent(query);
+      const embeddingModel = this.genAI.getGenerativeModel({ model: 'gemini-embedding-001' });
+      const embedResult = await embeddingModel.embedContent({
+        content: { role: 'user', parts: [{ text: query }] },
+        outputDimensionality: 768,
+      } as any);
       const queryEmbedding = embedResult.embedding.values;
 
       // Call stored RPC function for tenant-isolated vector search

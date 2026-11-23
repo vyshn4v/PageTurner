@@ -1,4 +1,4 @@
-import { useState, Suspense, lazy } from 'react';
+import { useState, Suspense, lazy, useCallback } from 'react';
 import { useAuthStore } from './stores/auth.store';
 import { PageLoader } from '@workspace/ui-components';
 import { DocumentItem } from '@workspace/shared-types';
@@ -29,25 +29,33 @@ export function App() {
     visible: false,
   });
 
-  const showToast = (msg: string, kind = '') => {
+  const showToast = useCallback((msg: string, kind = '') => {
     setToast({ msg, kind, visible: true });
     setTimeout(() => {
       setToast((prev) => ({ ...prev, visible: false }));
     }, 4000);
-  };
+  }, []);
 
-  const handleNavigateAuth = (view: string, data?: Record<string, unknown>) => {
+  const handleNavigateAuth = useCallback((view: string, data?: Record<string, unknown>) => {
     if (data?.email && typeof data.email === 'string') {
       setAuthEmail(data.email);
     }
     setAuthView(view as 'login' | 'register' | 'verify' | 'forgot' | 'reset');
-  };
+  }, []);
 
-  const handleSignOut = () => {
+  const handleSignOut = useCallback(() => {
     setSelectedDocForChat(null);
     logout();
     setAuthView('login');
-  };
+  }, [logout]);
+
+  const handleSelectDocument = useCallback((doc: DocumentItem) => {
+    setSelectedDocForChat(doc);
+  }, []);
+
+  const handleCloseChat = useCallback(() => {
+    setSelectedDocForChat(null);
+  }, []);
 
   const displayName = user?.username || (user?.email ? user.email.split('@')[0] : 'User');
   const displayAvatar = displayName.slice(0, 2).toUpperCase();
@@ -195,7 +203,7 @@ export function App() {
                 {activePage === 'docs' && (
                   <DocumentsPage
                     searchTerm={globalSearch}
-                    onSelectDocument={(doc) => setSelectedDocForChat(doc)}
+                    onSelectDocument={handleSelectDocument}
                     showToast={showToast}
                   />
                 )}
@@ -214,7 +222,7 @@ export function App() {
             <ChatDrawer
               document={selectedDocForChat}
               isOpen={Boolean(selectedDocForChat)}
-              onClose={() => setSelectedDocForChat(null)}
+              onClose={handleCloseChat}
             />
           </Suspense>
         </div>
