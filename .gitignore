@@ -29,3 +29,6 @@ supabase/.temp/
 
 # MCP artifacts
 .playwright-mcp/
+
+# Graphify knowledge graph output
+graphify-out/
