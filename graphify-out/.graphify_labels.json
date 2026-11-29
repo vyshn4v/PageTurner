@@ -1,7 +1,5 @@
 {
-  "2": "DatabaseService Domain",
   "5": "dependencies Domain",
-  "6": "AuthenticatedRequest Domain",
   "7": "tsconfig.baseon Domain",
   "9": "projecton Domain",
   "11": "AppModule Domain",

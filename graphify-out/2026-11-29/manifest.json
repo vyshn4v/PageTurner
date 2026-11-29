@@ -1,0 +1,1772 @@
+{
+  "apps/backend/jest.config.ts": {
+    "mtime": 1795341387.4619744,
+    "seen": 1795344370.9751549,
+    "ast_hash": "f169c16a4337e69d1cc9bc049df5b61d",
+    "semantic_hash": "f169c16a4337e69d1cc9bc049df5b61d"
+  },
+  "apps/backend/project.json": {
+    "mtime": 1795345570.3199081,
+    "seen": 1795405868.4092455,
+    "ast_hash": "668f627cf97cb69b6b6ae36f3e9aa9df",
+    "semantic_hash": ""
+  },
+  "apps/backend/src/app.module.ts": {
+    "mtime": 1795340680.3706613,
+    "seen": 1795344370.9751587,
+    "ast_hash": "26dc373d87c2dd3222f8de1a79c49501",
+    "semantic_hash": "26dc373d87c2dd3222f8de1a79c49501"
+  },
+  "apps/backend/src/common/filters/http-exception.filter.ts": {
+    "mtime": 1795340392.806363,
+    "seen": 1795344370.9751613,
+    "ast_hash": "cb1c143e2f48b975815792988fb16db0",
+    "semantic_hash": "cb1c143e2f48b975815792988fb16db0"
+  },
+  "apps/backend/src/common/interceptors/transform.interceptor.ts": {
+    "mtime": 1795341080.286697,
+    "seen": 1795344370.975164,
+    "ast_hash": "95512e2b38c1979204f4079a379ee39e",
+    "semantic_hash": "95512e2b38c1979204f4079a379ee39e"
+  },
+  "apps/backend/src/main.ts": {
+    "mtime": 1795340683.1394958,
+    "seen": 1795344370.9751666,
+    "ast_hash": "45a7c60ccd1896af89617592bb9a8c78",
+    "semantic_hash": "45a7c60ccd1896af89617592bb9a8c78"
+  },
+  "apps/backend/src/modules/auth/auth.controller.ts": {
+    "mtime": 1795346326.0716877,
+    "seen": 1795405868.4096935,
+    "ast_hash": "33fcc6f7c36046eadff69b53f115e139",
+    "semantic_hash": ""
+  },
+  "apps/backend/src/modules/auth/auth.module.ts": {
+    "mtime": 1795340629.2222934,
+    "seen": 1795344370.975171,
+    "ast_hash": "d6865bfdbde433a6d4d56057ef5d1f13",
+    "semantic_hash": "d6865bfdbde433a6d4d56057ef5d1f13"
+  },
+  "apps/backend/src/modules/auth/auth.service.spec.ts": {
+    "mtime": 1795346456.0009737,
+    "seen": 1795405868.409795,
+    "ast_hash": "6a8a97485273c8d14891d995106598d2",
+    "semantic_hash": ""
+  },
+  "apps/backend/src/modules/auth/auth.service.ts": {
+    "mtime": 1795346514.9550965,
+    "seen": 1795405868.4097967,
+    "ast_hash": "83411c78aa671cc6786ef2acb6f56220",
+    "semantic_hash": ""
+  },
+  "apps/backend/src/modules/auth/guards/jwt-auth.guard.ts": {
+    "mtime": 1795340625.0215197,
+    "seen": 1795344370.9751763,
+    "ast_hash": "184c5bd056e5657c27ecdd69e1e40701",
+    "semantic_hash": "184c5bd056e5657c27ecdd69e1e40701"
+  },
+  "apps/backend/src/modules/auth/strategies/jwt.strategy.ts": {
+    "mtime": 1795341082.194136,
+    "seen": 1795344370.9751787,
+    "ast_hash": "6dbc6eebf30ef36edec5b0af4433c5eb",
+    "semantic_hash": "6dbc6eebf30ef36edec5b0af4433c5eb"
+  },
+  "apps/backend/src/modules/config/env.validation.ts": {
+    "mtime": 1795410120.2865322,
+    "seen": 1795410616.296114,
+    "ast_hash": "52fbbce2da52f2aa9bc74ce726ab8590",
+    "semantic_hash": ""
+  },
+  "apps/backend/src/modules/database/database.module.ts": {
+    "mtime": 1795340580.228582,
+    "seen": 1795344370.975183,
+    "ast_hash": "64dd7a7ca222c814a4a50d341acc46a4",
+    "semantic_hash": "64dd7a7ca222c814a4a50d341acc46a4"
+  },
+  "apps/backend/src/modules/database/database.service.ts": {
+    "mtime": 1795408743.27403,
+    "seen": 1795409485.7468562,
+    "ast_hash": "ef61e939f0c1f9ced502873a9a4c272c",
+    "semantic_hash": ""
+  },
+  "apps/backend/src/modules/documents/documents.controller.ts": {
+    "mtime": 1795340675.8551028,
+    "seen": 1795344370.9751873,
+    "ast_hash": "ae5cd10b99149e623ad923509929ceb7",
+    "semantic_hash": "ae5cd10b99149e623ad923509929ceb7"
+  },
+  "apps/backend/src/modules/documents/documents.module.ts": {
+    "mtime": 1795340678.8464506,
+    "seen": 1795344370.9751892,
+    "ast_hash": "a72bba83be68904a5d3cbbb55003c8b4",
+    "semantic_hash": "a72bba83be68904a5d3cbbb55003c8b4"
+  },
+  "apps/backend/src/modules/documents/documents.service.spec.ts": {
+    "mtime": 1795346459.704042,
+    "seen": 1795405868.4102788,
+    "ast_hash": "d02b1f5da0f75b08fe149868e2374098",
+    "semantic_hash": ""
+  },
+  "apps/backend/src/modules/documents/documents.service.ts": {
+    "mtime": 1795408702.4759367,
+    "seen": 1795409485.747146,
+    "ast_hash": "4d253f3a43051681f13e5ff8adcfc2f8",
+    "semantic_hash": ""
+  },
+  "apps/backend/src/modules/mail/mail.module.ts": {
+    "mtime": 1795340571.7893703,
+    "seen": 1795344370.9751947,
+    "ast_hash": "c6552a0622af8322f627d3db0bed6bed",
+    "semantic_hash": "c6552a0622af8322f627d3db0bed6bed"
+  },
+  "apps/backend/src/modules/mail/mail.service.ts": {
+    "mtime": 1795341113.1617336,
+    "seen": 1795344370.9751964,
+    "ast_hash": "b2cd83f728f018a1c6d81ff863300cd2",
+    "semantic_hash": "b2cd83f728f018a1c6d81ff863300cd2"
+  },
+  "apps/backend/src/modules/rag/rag.controller.ts": {
+    "mtime": 1795340732.3586497,
+    "seen": 1795344370.9751987,
+    "ast_hash": "a05de423c713f474bb0254a90a644e54",
+    "semantic_hash": "a05de423c713f474bb0254a90a644e54"
+  },
+  "apps/backend/src/modules/rag/rag.module.ts": {
+    "mtime": 1795340734.2899864,
+    "seen": 1795344370.9752016,
+    "ast_hash": "7ea7772a35e803c70c6fae66af0a1289",
+    "semantic_hash": "7ea7772a35e803c70c6fae66af0a1289"
+  },
+  "apps/backend/src/modules/rag/rag.service.spec.ts": {
+    "mtime": 1795346460.6770227,
+    "seen": 1795405868.4109762,
+    "ast_hash": "3fca174177ac7a4db989f231dac43b5a",
+    "semantic_hash": ""
+  },
+  "apps/backend/src/modules/rag/rag.service.ts": {
+    "mtime": 1795410316.9363923,
+    "seen": 1795410616.2972476,
+    "ast_hash": "67f9d3710e25dfcf4e7dc451e08601f8",
+    "semantic_hash": ""
+  },
+  "apps/backend/src/modules/redis/redis.module.ts": {
+    "mtime": 1795340483.7598777,
+    "seen": 1795344370.9752066,
+    "ast_hash": "39df5341b18d4ee26a5dff5c8a0c3543",
+    "semantic_hash": "39df5341b18d4ee26a5dff5c8a0c3543"
+  },
+  "apps/backend/src/modules/redis/redis.service.ts": {
+    "mtime": 1795340477.5721886,
+    "seen": 1795344370.9752088,
+    "ast_hash": "a5a7c767234b1bb276885a9d604d7d3d",
+    "semantic_hash": "a5a7c767234b1bb276885a9d604d7d3d"
+  },
+  "apps/backend/tsconfig.app.json": {
+    "mtime": 1795345790.6255157,
+    "seen": 1795405868.4113,
+    "ast_hash": "6e4d5b48c5f0eaef18cb52ec4a524be5",
+    "semantic_hash": ""
+  },
+  "apps/backend/tsconfig.json": {
+    "mtime": 1795340387.7694407,
+    "seen": 1795344370.9752107,
+    "ast_hash": "78a60d2443b22ba70cf0f26bbf61e5d7",
+    "semantic_hash": "78a60d2443b22ba70cf0f26bbf61e5d7"
+  },
+  "apps/frontend/project.json": {
+    "mtime": 1795345606.0715277,
+    "seen": 1795405868.4114914,
+    "ast_hash": "4205840f53ac20cb682593b8f03ac371",
+    "semantic_hash": ""
+  },
+  "apps/frontend/src/App.tsx": {
+    "mtime": 1795348990.650535,
+    "seen": 1795405868.4114957,
+    "ast_hash": "a9c59392c32f1b0915febe00220688b2",
+    "semantic_hash": ""
+  },
+  "apps/frontend/src/features/auth/AuthLayout.tsx": {
+    "mtime": 1795340818.8425837,
+    "seen": 1795344370.9752138,
+    "ast_hash": "2106005938ce196249018bed404cb527",
+    "semantic_hash": "2106005938ce196249018bed404cb527"
+  },
+  "apps/frontend/src/features/auth/ChooseNewPasswordPage.tsx": {
+    "mtime": 1795340866.0586605,
+    "seen": 1795344370.9752152,
+    "ast_hash": "945c838b91f770234c56dbb3410f4877",
+    "semantic_hash": "945c838b91f770234c56dbb3410f4877"
+  },
+  "apps/frontend/src/features/auth/LoginPage.tsx": {
+    "mtime": 1795346787.9961064,
+    "seen": 1795405868.4119983,
+    "ast_hash": "884198f07a46cdde6b9be4568a9a12e2",
+    "semantic_hash": ""
+  },
+  "apps/frontend/src/features/auth/RegisterPage.tsx": {
+    "mtime": 1795340864.182339,
+    "seen": 1795344370.975217,
+    "ast_hash": "5750d3b1a2c63baa4917a7e783976a98",
+    "semantic_hash": "5750d3b1a2c63baa4917a7e783976a98"
+  },
+  "apps/frontend/src/features/auth/ResetPasswordPage.tsx": {
+    "mtime": 1795340865.4896066,
+    "seen": 1795344370.975218,
+    "ast_hash": "0df7ec04db32ae99fee5a2e49297aa7d",
+    "semantic_hash": "0df7ec04db32ae99fee5a2e49297aa7d"
+  },
+  "apps/frontend/src/features/auth/VerifyEmailPage.tsx": {
+    "mtime": 1795340864.913242,
+    "seen": 1795344370.9752192,
+    "ast_hash": "9d3bce44038674288c73bc73c02ec15f",
+    "semantic_hash": "9d3bce44038674288c73bc73c02ec15f"
+  },
+  "apps/frontend/src/features/chat/ChatDrawer.tsx": {
+    "mtime": 1795348521.9095645,
+    "seen": 1795405868.412529,
+    "ast_hash": "1e697cf0f119f6059fa452e803f9f3f7",
+    "semantic_hash": ""
+  },
+  "apps/frontend/src/features/documents/DocumentsPage.tsx": {
+    "mtime": 1795408894.55055,
+    "seen": 1795409485.7489302,
+    "ast_hash": "c1d5655bf658a4c6c85472993c005522",
+    "semantic_hash": ""
+  },
+  "apps/frontend/src/features/documents/FilePreviewModal.tsx": {
+    "mtime": 1795348529.9678032,
+    "seen": 1795405868.4125366,
+    "ast_hash": "1b47e75a60312e6a5dccfd562612c1b6",
+    "semantic_hash": ""
+  },
+  "apps/frontend/src/features/profile/ProfilePage.tsx": {
+    "mtime": 1795341210.631528,
+    "seen": 1795344370.9752245,
+    "ast_hash": "fed21c0ebf2a795b6ff53e71c1f07114",
+    "semantic_hash": "fed21c0ebf2a795b6ff53e71c1f07114"
+  },
+  "apps/frontend/src/main.tsx": {
+    "mtime": 1795340947.806191,
+    "seen": 1795344370.975226,
+    "ast_hash": "e48565e82b472c206cb23810a6abe3f6",
+    "semantic_hash": "e48565e82b472c206cb23810a6abe3f6"
+  },
+  "apps/frontend/src/services/api.ts": {
+    "mtime": 1795340818.3002076,
+    "seen": 1795344370.9752269,
+    "ast_hash": "6a44395ae145eb6b8dea726f71f2cefb",
+    "semantic_hash": "6a44395ae145eb6b8dea726f71f2cefb"
+  },
+  "apps/frontend/src/stores/auth.store.spec.ts": {
+    "mtime": 1795341508.4556987,
+    "seen": 1795344370.9752278,
+    "ast_hash": "5d9388f8a5f89ce525f71f1ce9b9af93",
+    "semantic_hash": "5d9388f8a5f89ce525f71f1ce9b9af93"
+  },
+  "apps/frontend/src/stores/auth.store.ts": {
+    "mtime": 1795340817.7778766,
+    "seen": 1795344370.975229,
+    "ast_hash": "f858038273269947375eaf6c3f2d139f",
+    "semantic_hash": "f858038273269947375eaf6c3f2d139f"
+  },
+  "apps/frontend/tsconfig.app.json": {
+    "mtime": 1795340760.7598279,
+    "seen": 1795344370.9752302,
+    "ast_hash": "c302ed9dc59768c8d05b15cfce209508",
+    "semantic_hash": "c302ed9dc59768c8d05b15cfce209508"
+  },
+  "apps/frontend/tsconfig.json": {
+    "mtime": 1795340762.0802133,
+    "seen": 1795344370.9752312,
+    "ast_hash": "f9d49618d1e4d6f507bfecda9de17ef1",
+    "semantic_hash": "f9d49618d1e4d6f507bfecda9de17ef1"
+  },
+  "apps/frontend/vite.config.ts": {
+    "mtime": 1795345874.1838424,
+    "seen": 1795405868.413755,
+    "ast_hash": "38c94fc0479ef23b5f644cb2f984f6a6",
+    "semantic_hash": ""
+  },
+  "docker-compose.yml": {
+    "mtime": 1795340136.5580113,
+    "seen": 1795344370.9752333,
+    "ast_hash": "0943402d72ea3e9634f7de5cfd42d973",
+    "semantic_hash": "0943402d72ea3e9634f7de5cfd42d973"
+  },
+  "libs/shared-types/package.json": {
+    "mtime": 1795345791.285832,
+    "seen": 1795405868.4138904,
+    "ast_hash": "fc9827d4077e351e1b9a405964569d32",
+    "semantic_hash": "fc9827d4077e351e1b9a405964569d32"
+  },
+  "libs/shared-types/src/api-response.ts": {
+    "mtime": 1795340224.9592433,
+    "seen": 1795344370.9752364,
+    "ast_hash": "208f88c12a7491c41d3cd6865f0d1442",
+    "semantic_hash": "208f88c12a7491c41d3cd6865f0d1442"
+  },
+  "libs/shared-types/src/auth.types.ts": {
+    "mtime": 1795340226.9008615,
+    "seen": 1795344370.9752386,
+    "ast_hash": "eb234cf5ee210ad6cdee975684fcad63",
+    "semantic_hash": "eb234cf5ee210ad6cdee975684fcad63"
+  },
+  "libs/shared-types/src/chat.types.ts": {
+    "mtime": 1795340242.7499247,
+    "seen": 1795344370.975241,
+    "ast_hash": "2abb75e122ebf608785fc2c4d5eeee26",
+    "semantic_hash": "2abb75e122ebf608785fc2c4d5eeee26"
+  },
+  "libs/shared-types/src/document.types.ts": {
+    "mtime": 1795408681.4714313,
+    "seen": 1795409485.7505095,
+    "ast_hash": "17faba9df8c827cddb7dd5ad55a85878",
+    "semantic_hash": ""
+  },
+  "libs/shared-types/src/index.ts": {
+    "mtime": 1795340261.8143306,
+    "seen": 1795344370.9752455,
+    "ast_hash": "bed30998b782d58e3304bc0bd5a8d96e",
+    "semantic_hash": "bed30998b782d58e3304bc0bd5a8d96e"
+  },
+  "libs/shared-types/tsconfig.json": {
+    "mtime": 1795345804.4740164,
+    "seen": 1795405868.4146023,
+    "ast_hash": "6baeb5e852b7e1e0e6d6a8ac58474930",
+    "semantic_hash": ""
+  },
+  "libs/ui-components/package.json": {
+    "mtime": 1795345791.9143205,
+    "seen": 1795405868.4146054,
+    "ast_hash": "da4dd36a3cd67de862c622bcf3ea1ebb",
+    "semantic_hash": "da4dd36a3cd67de862c622bcf3ea1ebb"
+  },
+  "libs/ui-components/src/Badge.tsx": {
+    "mtime": 1795340323.8144746,
+    "seen": 1795344370.97525,
+    "ast_hash": "838b348606737bbd7fff05e449198cbb",
+    "semantic_hash": "838b348606737bbd7fff05e449198cbb"
+  },
+  "libs/ui-components/src/Button.tsx": {
+    "mtime": 1795340304.1656497,
+    "seen": 1795344370.9752512,
+    "ast_hash": "c8d67c8e0f72a5c0a67500384031c7a8",
+    "semantic_hash": "c8d67c8e0f72a5c0a67500384031c7a8"
+  },
+  "libs/ui-components/src/Card.tsx": {
+    "mtime": 1795340324.929155,
+    "seen": 1795344370.9752522,
+    "ast_hash": "af32236520f3b61d8b45dde6319db762",
+    "semantic_hash": "af32236520f3b61d8b45dde6319db762"
+  },
+  "libs/ui-components/src/Input.tsx": {
+    "mtime": 1795340305.7573216,
+    "seen": 1795344370.9752533,
+    "ast_hash": "eddcca30fb756c70235832ae78eebed2",
+    "semantic_hash": "eddcca30fb756c70235832ae78eebed2"
+  },
+  "libs/ui-components/src/Modal.tsx": {
+    "mtime": 1795340306.981461,
+    "seen": 1795344370.9752543,
+    "ast_hash": "5492992f70cfb8afcf0c959378d2ef5a",
+    "semantic_hash": "5492992f70cfb8afcf0c959378d2ef5a"
+  },
+  "libs/ui-components/src/PageLoader.tsx": {
+    "mtime": 1795340325.798367,
+    "seen": 1795344370.9752553,
+    "ast_hash": "0e9579a2599a86bc3bbfc9ac1528a516",
+    "semantic_hash": "0e9579a2599a86bc3bbfc9ac1528a516"
+  },
+  "libs/ui-components/src/ProgressBar.tsx": {
+    "mtime": 1795340322.0816505,
+    "seen": 1795344370.9752562,
+    "ast_hash": "e92a738c0b425f4f3096da0a673ad339",
+    "semantic_hash": "e92a738c0b425f4f3096da0a673ad339"
+  },
+  "libs/ui-components/src/index.ts": {
+    "mtime": 1795340327.3658268,
+    "seen": 1795344370.9752574,
+    "ast_hash": "d93cf61a272a56c08ae09368e01f8b99",
+    "semantic_hash": "d93cf61a272a56c08ae09368e01f8b99"
+  },
+  "libs/ui-components/tsconfig.json": {
+    "mtime": 1795345806.1211214,
+    "seen": 1795405868.4158864,
+    "ast_hash": "522277ac0b899610b12a5a63e856bef2",
+    "semantic_hash": ""
+  },
+  "nx.json": {
+    "mtime": 1795340196.3562286,
+    "seen": 1795344370.9752595,
+    "ast_hash": "7e8dd3de0daa7438773c9afbf5fc77a1",
+    "semantic_hash": "7e8dd3de0daa7438773c9afbf5fc77a1"
+  },
+  "package.json": {
+    "mtime": 1795342432.403641,
+    "seen": 1795344370.975261,
+    "ast_hash": "a45b93a7bfb3390dd831453310f95c49",
+    "semantic_hash": "a45b93a7bfb3390dd831453310f95c49"
+  },
+  "supabase/functions/ingest-document/index.ts": {
+    "mtime": 1795410439.8825502,
+    "seen": 1795410616.3016655,
+    "ast_hash": "971f67e62bdc3123b026b160c8354d84",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20261122000000_init_rag_schema.sql": {
+    "mtime": 1795340138.2883184,
+    "seen": 1795344370.9752629,
+    "ast_hash": "",
+    "semantic_hash": ""
+  },
+  "terraform/main.tf": {
+    "mtime": 1795340143.4823587,
+    "seen": 1795344370.9752643,
+    "ast_hash": "",
+    "semantic_hash": ""
+  },
+  "terraform/variables.tf": {
+    "mtime": 1795340145.07719,
+    "seen": 1795344370.9752653,
+    "ast_hash": "",
+    "semantic_hash": ""
+  },
+  "tsconfig.base.json": {
+    "mtime": 1795345789.743358,
+    "seen": 1795405868.4162145,
+    "ast_hash": "32e041277b215f4f395410c91d1b7bdf",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1795340983.5233436,
+    "seen": 1795344370.9752674,
+    "ast_hash": "53bc0de91836c0ab3f1599063f21b96d",
+    "semantic_hash": "53bc0de91836c0ab3f1599063f21b96d"
+  },
+  "AGENTS.md": {
+    "mtime": 1795408963.120789,
+    "seen": 1795409485.7757165,
+    "ast_hash": "f14b55ed5a5099d5c62b8915d063daa3",
+    "semantic_hash": ""
+  },
+  "docs/DEVELOEPMENT_PRACTICE.md": {
+    "mtime": 1795339368.6379356,
+    "seen": 1795344370.9752693,
+    "ast_hash": "e18b72dfee5d9d0e51541e20093a0cb9",
+    "semantic_hash": "e18b72dfee5d9d0e51541e20093a0cb9"
+  },
+  "docs/IMPLIMENTATION_PLAN.md": {
+    "mtime": 1795408951.9928868,
+    "seen": 1795409485.7759116,
+    "ast_hash": "7009f05934725b6115d9822e3f829416",
+    "semantic_hash": ""
+  },
+  "docs/UI_IMPLIMENTATION_PLAN.md": {
+    "mtime": 1795409167.9361906,
+    "seen": 1795409485.7759135,
+    "ast_hash": "cf63039b9ceedf27ed713ff92d949dca",
+    "semantic_hash": ""
+  },
+  "docs/design/index.html": {
+    "mtime": 1795409356.6212754,
+    "seen": 1795409485.7759159,
+    "ast_hash": "ab16ac003fb37ac9b4ea2bb4b9157ae8",
+    "semantic_hash": ""
+  },
+  "skills-lock.json": {
+    "mtime": 1795376563.3679345,
+    "seen": 1795405868.4162073,
+    "ast_hash": "84e796187317c6cd48b109ae3c19a585",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/SKILL.md": {
+    "mtime": 1795376561.1454647,
+    "seen": 1795405868.416369,
+    "ast_hash": "bc2917e2d09815f5635ca5f114ff4fa6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/accessibility/accessibility.md": {
+    "mtime": 1795376561.1454647,
+    "seen": 1795405868.4163725,
+    "ast_hash": "bcde70d7e6b43152c3a9fd0677725d13",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/accessibility/accessible-error-announcement.md": {
+    "mtime": 1795376561.1454647,
+    "seen": 1795405868.4163754,
+    "ast_hash": "49477369a88d7fa5b0b5fa26ed40356a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/accessibility/accessible-generated-content.md": {
+    "mtime": 1795376561.1454647,
+    "seen": 1795405868.416378,
+    "ast_hash": "512bae959b4d602a6aad5c5ad87ea77b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/accessibility/respect-os-text-scale.md": {
+    "mtime": 1795376561.1454647,
+    "seen": 1795405868.4163804,
+    "ast_hash": "ea3f54e4e28b53602ee9671620ac432d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/built-in-ai/language-detection.md": {
+    "mtime": 1795376561.1454647,
+    "seen": 1795405868.4163828,
+    "ast_hash": "d117cbdfee9959b984c1ff201f9aab59",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/built-in-ai/language-model.md": {
+    "mtime": 1795376561.1454647,
+    "seen": 1795405868.4163902,
+    "ast_hash": "fa7bf8c366220e57151ed9e41c617731",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/built-in-ai/prompt-api.md": {
+    "mtime": 1795376561.1454647,
+    "seen": 1795405868.4163926,
+    "ast_hash": "fa7bf8c366220e57151ed9e41c617731",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/built-in-ai/summarizer.md": {
+    "mtime": 1795376561.1454647,
+    "seen": 1795405868.4163952,
+    "ast_hash": "dbbcb006ea5fbab26f00ae79a81373d2",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/built-in-ai/translator.md": {
+    "mtime": 1795376561.1454647,
+    "seen": 1795405868.4163983,
+    "ast_hash": "10ffa3c870e48de5056030fe5b05cee4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/animate-to-intrinsic-sizes.md": {
+    "mtime": 1795376561.1454647,
+    "seen": 1795405868.4164007,
+    "ast_hash": "0229ab77411a4fc23f4fe549c563aa3e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/atrule-support-conditionals.md": {
+    "mtime": 1795376561.1454647,
+    "seen": 1795405868.4164033,
+    "ast_hash": "56a636d63eea1d432b865135acf3822f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/calculate-with-intrinsic-sizes.md": {
+    "mtime": 1795376561.1454647,
+    "seen": 1795405868.4164069,
+    "ast_hash": "9a3c3a30e4ee41eaa604b0cadcf6df9e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/child-state-based-styling.md": {
+    "mtime": 1795376561.1454647,
+    "seen": 1795405868.4164095,
+    "ast_hash": "048b1fcdfe3ea668b6ea1487560a73f0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/content-based-styling.md": {
+    "mtime": 1795376561.1454647,
+    "seen": 1795405868.4164119,
+    "ast_hash": "946cfa7ff98b0ae8175ef01f32934da2",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/css-layout.md": {
+    "mtime": 1795376561.1454647,
+    "seen": 1795405868.4164145,
+    "ast_hash": "89143deeebaf26549e28778bc555e5ff",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/css.md": {
+    "mtime": 1795376561.1454647,
+    "seen": 1795405868.4164183,
+    "ast_hash": "0427271e7e48ea4cb7fc3c5f66b9aa16",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/design-token-reactivity.md": {
+    "mtime": 1795376561.1556327,
+    "seen": 1795405868.41642,
+    "ast_hash": "a630c0d28b6f12d324dc05d2785cb5ef",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/dynamic-sibling-styling.md": {
+    "mtime": 1795376561.1562374,
+    "seen": 1795405868.4164221,
+    "ast_hash": "d3b6d4dd2f17892256f9472636c28bb4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/fluid-scaling.md": {
+    "mtime": 1795376561.1563928,
+    "seen": 1795405868.4164245,
+    "ast_hash": "da30dbf7f547f82beb965136c392a26b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/individual-transform-properties.md": {
+    "mtime": 1795376561.1567748,
+    "seen": 1795405868.4164288,
+    "ast_hash": "20546b2141db8a34d2488096cda8e3cd",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/overflow-clipping-control.md": {
+    "mtime": 1795376561.157575,
+    "seen": 1795405868.4164314,
+    "ast_hash": "875d4c757e8a3aeeab203e5f42ba0663",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/reduce-style-repetition.md": {
+    "mtime": 1795376561.157693,
+    "seen": 1795405868.4164336,
+    "ast_hash": "684d079c14b6d27fb098f3649e389e16",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/responsive-design.md": {
+    "mtime": 1795376561.158334,
+    "seen": 1795405868.4164367,
+    "ast_hash": "c0968f3a65f9fe4926d2acf537e65544",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/selector-atrule-combinations.md": {
+    "mtime": 1795376561.1589563,
+    "seen": 1795405868.4164402,
+    "ast_hash": "60e2984b34781bd7898e66ac6f4f877c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/size-aware-styling.md": {
+    "mtime": 1795376561.1591086,
+    "seen": 1795405868.4164422,
+    "ast_hash": "00d83edb4008c4ba9e3f8e837484db2c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/style-parent-with-has.md": {
+    "mtime": 1795376561.15953,
+    "seen": 1795405868.4164443,
+    "ast_hash": "8bc21824594c350ce6f7eb44d2dc2661",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/css/usage-aware-component-variations.md": {
+    "mtime": 1795376561.1606333,
+    "seen": 1795405868.4164474,
+    "ast_hash": "d17c99578528334a5270769cffc2fa25",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/animated-select-picker.md": {
+    "mtime": 1795376561.1610675,
+    "seen": 1795405868.4164512,
+    "ast_hash": "b66d6d6de845f0b5b2f59364ee7f7475",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/autofill-address-form.md": {
+    "mtime": 1795376561.1619606,
+    "seen": 1795405868.4164534,
+    "ast_hash": "c01a0f9248fd4cf51206ebae2f7caf40",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/autofill-highlight-inputs.md": {
+    "mtime": 1795376561.1626556,
+    "seen": 1795405868.4164557,
+    "ast_hash": "15b128cac49f88c744f5b8f697cb09da",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/autofill-payment-form.md": {
+    "mtime": 1795376561.1635077,
+    "seen": 1795405868.416459,
+    "ast_hash": "49cdaea4b745968d3db774182c2e0c2c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/autofill-sign-in-form.md": {
+    "mtime": 1795376561.1635077,
+    "seen": 1795405868.4164624,
+    "ast_hash": "cfcc3996ca7a73e80fd42783164bac5c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/autofill-sign-up-form.md": {
+    "mtime": 1795376561.1635077,
+    "seen": 1795405868.4164643,
+    "ast_hash": "17e7f49c563c6ba1410459f571288ddb",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/brand-consistent-forms.md": {
+    "mtime": 1795376561.1658936,
+    "seen": 1795405868.4164667,
+    "ast_hash": "e7ecb94c23fca0f5433f3c53ad6f77ee",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/branded-select-styling.md": {
+    "mtime": 1795376561.16616,
+    "seen": 1795405868.4164698,
+    "ast_hash": "970d8cdac85f0b8b6030af4f2e5e1e06",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/custom-select-picker-layouts.md": {
+    "mtime": 1795376561.1666517,
+    "seen": 1795405868.4164732,
+    "ast_hash": "7195c214852c88f47488e640e2394921",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/form-fields-automatically-fit-contents.md": {
+    "mtime": 1795376561.1666517,
+    "seen": 1795405868.416476,
+    "ast_hash": "fbcac582ead3ce9cf3813b328f3cd348",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/forms.md": {
+    "mtime": 1795376561.1679022,
+    "seen": 1795405868.4164784,
+    "ast_hash": "1ad6906c04f60ab2cddbb064a88cc3b5",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/ime-safe-enter-submit.md": {
+    "mtime": 1795376561.1679022,
+    "seen": 1795405868.4164817,
+    "ast_hash": "ad35a63d7d759d2035a6f1d2ad688ddf",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/required-field-feedback.md": {
+    "mtime": 1795376561.169322,
+    "seen": 1795405868.416484,
+    "ast_hash": "87e9a0c3f370339c7545197f5569bcf7",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/rich-media-picker.md": {
+    "mtime": 1795376561.1695654,
+    "seen": 1795405868.4164867,
+    "ast_hash": "1d0710afcb608d1c11994d308f5ecce6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/select-menu-interaction.md": {
+    "mtime": 1795376561.1703715,
+    "seen": 1795405868.4164891,
+    "ast_hash": "a11387e56ff521c511c59b686f0fd1ea",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/slider.md": {
+    "mtime": 1795376561.1708426,
+    "seen": 1795405868.416492,
+    "ast_hash": "84f49b0b436aecb3c5cb507127afbfbc",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/sms-otp-form.md": {
+    "mtime": 1795376561.1718981,
+    "seen": 1795405868.4164948,
+    "ast_hash": "50ee96d9e411084ed06ef44eb8d6232e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/switch.md": {
+    "mtime": 1795376561.172294,
+    "seen": 1795405868.4164996,
+    "ast_hash": "039a94771cc758e67b4f935f0dbbb32e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/forms/validate-input-after-interaction.md": {
+    "mtime": 1795376561.172294,
+    "seen": 1795405868.4165022,
+    "ast_hash": "435ba6ad52ed6d689f8a2f5eda869bfe",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/html/accessible-web-components.md": {
+    "mtime": 1795376561.172294,
+    "seen": 1795405868.4165044,
+    "ast_hash": "851c8d8026a05f853fdbce34eca3bf4e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/html/custom-elements.md": {
+    "mtime": 1795376561.172294,
+    "seen": 1795405868.4165063,
+    "ast_hash": "0ea7c40173322f8816042dd6e55a1278",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/html/form-associated-custom-elements.md": {
+    "mtime": 1795376561.172294,
+    "seen": 1795405868.4165096,
+    "ast_hash": "6d292ad444193ed790f8bbaadb404e8b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/html/html.md": {
+    "mtime": 1795376561.1765614,
+    "seen": 1795405868.4165118,
+    "ast_hash": "f4607e75e503d4a03aa6cb6f406bcc8b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/html/prerendering-custom-elements.md": {
+    "mtime": 1795376561.1773777,
+    "seen": 1795405868.4165137,
+    "ast_hash": "a22f68088d82948213036e712a19df6d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/html/shadow-dom.md": {
+    "mtime": 1795376561.1779075,
+    "seen": 1795405868.4165156,
+    "ast_hash": "0c29ddc4a6e21353e7a6dcae251e4826",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/html/styling-web-components.md": {
+    "mtime": 1795376561.1780562,
+    "seen": 1795405868.4165177,
+    "ast_hash": "3b5fd9835be1d6b14d7ba7875203a264",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/html/web-components.md": {
+    "mtime": 1795376561.1780562,
+    "seen": 1795405868.41652,
+    "ast_hash": "5431c1fe0d3d014df89c1a9df049657b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/js/calculate-event-differentials.md": {
+    "mtime": 1795376561.1794953,
+    "seen": 1795405868.4165566,
+    "ast_hash": "aae4853aaee194fc00cfffe753d918cd",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/js/capture-location-agnostic-data.md": {
+    "mtime": 1795376561.179639,
+    "seen": 1795405868.4165592,
+    "ast_hash": "60ec5a47b7bb965cd0a31dda74ab5ca4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/js/coordinate-global-events.md": {
+    "mtime": 1795376561.1802347,
+    "seen": 1795405868.4165616,
+    "ast_hash": "64df1933fd13ea69fe12858b240154f9",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/js/js.md": {
+    "mtime": 1795376561.1812456,
+    "seen": 1795405868.4165637,
+    "ast_hash": "e74bbbc272de50a397969e2856181974",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/js/sort-high-precision-timestamps.md": {
+    "mtime": 1795376561.1812456,
+    "seen": 1795405868.4165654,
+    "ast_hash": "741ca1ec41ad5d32425db88dec591bc0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/js/support-global-calendar-systems.md": {
+    "mtime": 1795376561.1812456,
+    "seen": 1795405868.4165676,
+    "ast_hash": "67543df9d364987bb488885c62c5af80",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/batch-analytics-events.md": {
+    "mtime": 1795376561.1812456,
+    "seen": 1795405868.4165697,
+    "ast_hash": "452cb439dde61db2d0e12fde0cb0015e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/break-up-long-tasks.md": {
+    "mtime": 1795376561.1812456,
+    "seen": 1795405868.4165716,
+    "ast_hash": "220363b224d9c950965f1c5d58bec81c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/calculate-total-foreground-time.md": {
+    "mtime": 1795376561.1812456,
+    "seen": 1795405868.416574,
+    "ast_hash": "baf8e481c22011a3761c2e633d23d32c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/conditional-async-dependencies.md": {
+    "mtime": 1795376561.1812456,
+    "seen": 1795405868.416576,
+    "ast_hash": "21be84d39f3843816a8c1596ba4649e4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/defer-rendering-heavy-content.md": {
+    "mtime": 1795376561.1812456,
+    "seen": 1795405868.416578,
+    "ast_hash": "485d48c59e8c7e49b5da8a1d640ff964",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/defer-work-until-scroll-ends.md": {
+    "mtime": 1795376561.1812456,
+    "seen": 1795405868.4165802,
+    "ast_hash": "9184abd29828b1b439560143ad1ce481",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/deliver-optimized-decorative-images.md": {
+    "mtime": 1795376561.1812456,
+    "seen": 1795405868.416582,
+    "ast_hash": "06c49f2f8c3e5f4cfac2d36dbcb75c7f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/deprioritize-background-fetches.md": {
+    "mtime": 1795376561.1812456,
+    "seen": 1795405868.4165947,
+    "ast_hash": "fdc7e6c28031aa0147ef65239c8b1021",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/detect-initial-visibility-state.md": {
+    "mtime": 1795376561.1868286,
+    "seen": 1795405868.4165967,
+    "ast_hash": "468a8236028a97eff6701e6ec9653942",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/efficient-background-processing.md": {
+    "mtime": 1795376561.1873538,
+    "seen": 1795405868.4165988,
+    "ast_hash": "3b847a1919e8a63b0ff419d628f0a79f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/faster-spa-view-transitions.md": {
+    "mtime": 1795376561.187763,
+    "seen": 1795405868.416601,
+    "ast_hash": "c7e2f61da167a66d9b600bbdbac47651",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/flicker-free-client-side-ab-testing.md": {
+    "mtime": 1795376561.187763,
+    "seen": 1795405868.4166028,
+    "ast_hash": "07abf430225aaab9b2d264734c5d11ae",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/full-session-analytics.md": {
+    "mtime": 1795376561.187763,
+    "seen": 1795405868.416605,
+    "ast_hash": "81975821bf40b10ae31c953f8a0d38a5",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/identify-heavy-scripts.md": {
+    "mtime": 1795376561.187763,
+    "seen": 1795405868.416607,
+    "ast_hash": "3bea50a0dd11686839b869c019c4ce9e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/identify-inp-causes.md": {
+    "mtime": 1795376561.187763,
+    "seen": 1795405868.416609,
+    "ast_hash": "3f883c26e972dfc677f30c2b3b17534c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/improve-next-page-load-performance.md": {
+    "mtime": 1795376561.187763,
+    "seen": 1795405868.416611,
+    "ast_hash": "ba6dd07df42c3854cffdd337c645f44f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/interaction-paint-timing.md": {
+    "mtime": 1795376561.187763,
+    "seen": 1795405868.4166129,
+    "ast_hash": "d7bd2847e6ee29a77d410aefea79216f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/interactions-in-complex-layouts.md": {
+    "mtime": 1795376561.187763,
+    "seen": 1795405868.4166152,
+    "ast_hash": "a8e0e0e430e92d6c8faf576a27efaf80",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/lazy-load-video-and-audio.md": {
+    "mtime": 1795376561.187763,
+    "seen": 1795405868.4166172,
+    "ast_hash": "e57b22b52dcb2f80b012014880ddbdc3",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/optimize-image-priority.md": {
+    "mtime": 1795376561.187763,
+    "seen": 1795405868.4166195,
+    "ast_hash": "ccb0f4b61a67f2ce8dec9c3396e4c26a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/optimize-preload-priority.md": {
+    "mtime": 1795376561.187763,
+    "seen": 1795405868.4166381,
+    "ast_hash": "77a1e46669854455f564f2a85c10f069",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/optimize-script-priority.md": {
+    "mtime": 1795376561.187763,
+    "seen": 1795405868.4166405,
+    "ast_hash": "7c490e329382126d7362fac9c3f15b58",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/out-of-order-html-streaming.md": {
+    "mtime": 1795376561.187763,
+    "seen": 1795405868.4166431,
+    "ast_hash": "65e130e9a07850d98484ccd1ea2b56c9",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/performance.md": {
+    "mtime": 1795376561.187763,
+    "seen": 1795405868.4166455,
+    "ast_hash": "cf485a376a6be01053d70897e295226d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/resolution-optimized-pseudo-elements.md": {
+    "mtime": 1795376561.187763,
+    "seen": 1795405868.416648,
+    "ast_hash": "434ff4cf27264ff12db31f2d66b7fce9",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/performance/schedule-tasks-by-priority.md": {
+    "mtime": 1795376561.187763,
+    "seen": 1795405868.41665,
+    "ast_hash": "62350e4dff7eba9476cec62a90d70a82",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/privacy/privacy.md": {
+    "mtime": 1795376561.1958835,
+    "seen": 1795405868.4166522,
+    "ast_hash": "225abe09ff51f6b748eaac88d637aa14",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/pwa/install-web-app.md": {
+    "mtime": 1795376561.1963952,
+    "seen": 1795405868.416654,
+    "ast_hash": "9813445bb88d33a8acc1db0c04ed5678",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/pwa/migrate-web-app-origin.md": {
+    "mtime": 1795376561.1963952,
+    "seen": 1795405868.416656,
+    "ast_hash": "241bdf11e40d6ac45b7f4a8f4dfc1785",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/security/client-side-encryption.md": {
+    "mtime": 1795376561.1975386,
+    "seen": 1795405868.4166582,
+    "ast_hash": "e70a3285bf9c0a6b0dc1f0752a5ca576",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/security/digital-signatures.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4166646,
+    "ast_hash": "7269e6da4ca01ed22a77cba033c76cbe",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/security/local-network-access.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4166665,
+    "ast_hash": "5bd672f64ce4abaafc934abe9f16b7e0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/security/passkey-authentication.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4166687,
+    "ast_hash": "903b380c682db703844d476170f484a2",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/security/passkey-conditional-create.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4166706,
+    "ast_hash": "a9e5189d7ca4ebcedd11fc8749f77858",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/security/passkey-management.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4166722,
+    "ast_hash": "55cbb7d01ca771d7db0d4e7c68a9784c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/security/passkey-reauthentication.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4166741,
+    "ast_hash": "193ab0c12936164614d50e7b4a00f589",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/security/passkey-registration.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4166758,
+    "ast_hash": "1e7a728d492ed00eea6a4dbb87fa55b6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/security/passkeys.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.416681,
+    "ast_hash": "1e57b9a379fe54806c74fbc104740aae",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/security/quick-sign-ins.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4166832,
+    "ast_hash": "1738ce91a55c6ffb785bb75a4092259a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/security/restrict-outbound-connections.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4166873,
+    "ast_hash": "693fea782e1c3a33128be9c0cc18c89b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/security/sanitize-untrusted-html.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4166915,
+    "ast_hash": "be77cb9b4bc173b90a0341ca48837ef8",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/security/secure-external-subresources.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4166958,
+    "ast_hash": "9e17400514f1c4c85887202acf705af8",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/security/security.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4166996,
+    "ast_hash": "f2498925ea9049aa5b54e8243cb2383e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/security/trusted-types.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4167035,
+    "ast_hash": "ee0e990c1120c87de7137fa145fb15e6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/security/validate-origins.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4167075,
+    "ast_hash": "c35d7067a13bcc4d79580106175b373e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/security/verify-email-ownership.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4167116,
+    "ast_hash": "92eaf72223b767f7882352f774a07666",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-atoms/carousel-slide-effects.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4167151,
+    "ast_hash": "2e6e56e31cc42d42a0026546d0343d4c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-atoms/component-specific-light-dark-theme.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4167175,
+    "ast_hash": "3cac851d535a13f91290fd30e887403e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-atoms/icons.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4167202,
+    "ast_hash": "6f51d99be1098d398673170f32893bb7",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-atoms/position-aware-tooltips.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4167242,
+    "ast_hash": "890e491f3ab8e2e8dda29473f3e85b8c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-atoms/pull-to-reveal.md": {
+    "mtime": 1795376561.198055,
+    "seen": 1795405868.4167278,
+    "ast_hash": "8b12c121e273ba7f2847b2fe75dda111",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-atoms/responsive-table.md": {
+    "mtime": 1795376561.2080872,
+    "seen": 1795405868.4167314,
+    "ast_hash": "f45165760ad5c2035acce9969b9aacdb",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-atoms/scroll-position-aware-elements.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167347,
+    "ast_hash": "db79992386abd35211a8badaa687c2d5",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-atoms/scroll-progress-indicator.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167385,
+    "ast_hash": "ad08b24c5ebd9de7d4868140f20bedaf",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-atoms/scrollability-affordance-hints.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167423,
+    "ast_hash": "30816e6cf632bef5b068e01705cbec91",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-atoms/shrinking-header-on-scroll.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167452,
+    "ast_hash": "7c78ba5446a334f3bc02ec45862a9f4f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-atoms/single-line-overflow.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167483,
+    "ast_hash": "201c3588801fbd11c144457d96f9ac99",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-atoms/state-aware-sticky-headers.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167511,
+    "ast_hash": "8c804694bd119e761ea5d921cbbdda96",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-atoms/viewport-aware-dropdowns.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167547,
+    "ast_hash": "2f415411937eafa0afcc5170a8c88995",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/2d-panning.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167573,
+    "ast_hash": "b1f8780ee8b8ff6b08d3369b46ef9800",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/anchor-positioning-tab-underline.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167607,
+    "ast_hash": "864e2ed43cbb52fc6d1a288ca9b823e1",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/animate-element-entry-exit.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167652,
+    "ast_hash": "6bf5f0375a35417229d900654b8ffb5f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/animate-to-from-top-layer.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.416769,
+    "ast_hash": "1213e3d30ed2f162f6699c6177a5ae30",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/carousel-snap-highlights.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167714,
+    "ast_hash": "7f046e35cf727f5b85c7b38da3d266ba",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/consistent-cross-document-transitions.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167736,
+    "ast_hash": "d9f81532526bfb6b1ee695b0feb0b34f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/cross-document-transitions.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167757,
+    "ast_hash": "a1e498cf1a91440cad61e5b6f01a4c4d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/custom-button-actions.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.416778,
+    "ast_hash": "9983e9683d0d84eb8205e94a8ff9d61d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/declarative-dialog-popover-control.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167802,
+    "ast_hash": "1fb560b86500a3827e345ea84176b9b8",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/directional-navigation-transitions.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167826,
+    "ast_hash": "bb66e3b4812036366fa5bac399a8fa20",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/drag-and-drop.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.416785,
+    "ast_hash": "38b117f4617c4b50d5b17d43b51e5286",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/drag.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167867,
+    "ast_hash": "9a20f5e51bc7ef93e43eeb2c1768e950",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/dynamic-sibling-animations.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.416789,
+    "ast_hash": "a102f3e5a91f9033f3a9525ff20f8dee",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/dynamic-sort.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167907,
+    "ast_hash": "ebd38e89bede0bfa5f76cd27dbbe6035",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/group-element-transitions.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167933,
+    "ast_hash": "2b5d5a7b34c7c26cba1f39e5db105ea3",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/highlight-text-ranges.md": {
+    "mtime": 1795376561.2086196,
+    "seen": 1795405868.4167953,
+    "ast_hash": "b6e8662eac5e8c110a1fa815ec5cc929",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/interactive-content-reveal.md": {
+    "mtime": 1795376561.2192168,
+    "seen": 1795405868.4167976,
+    "ast_hash": "b34de1f0b8e28539132d03885005d172",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/interest-triggered-action-previews.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.4168,
+    "ast_hash": "7512dfd64579d15883110fb17ffed529",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/interest-triggered-tooltips.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.416802,
+    "ast_hash": "c61ae0b14bc1f71ad6d70e85bc0b6c37",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/light-dismiss-a-dialog.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.4168043,
+    "ast_hash": "1c65779da2ba36ed79cff639f1d0e0cf",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/motion.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.416807,
+    "ast_hash": "3ed4fbadda3052080b349823927b62b4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/move-dom-element-without-losing-state.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.4168093,
+    "ast_hash": "c3249844ee7e2759535ba1ce414c22fb",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/parallax-scroll-effects.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.4168117,
+    "ast_hash": "6fb61b8e0e7a3218d31f0009a8372bf1",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/persistent-top-layer-ui.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.416814,
+    "ast_hash": "4481c22a3909a2451fbb30d921dd05e0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/physics-based-easing.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.4168162,
+    "ast_hash": "af28f16efd4c959e0c20001b213bae36",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/platform-controls-dismiss-dialog.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.4168181,
+    "ast_hash": "d0d3916bbf15c768fd67e13f1a276cd1",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/prevent-page-scroll-under-modal-dialog.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.4168205,
+    "ast_hash": "ce70cb382b4ffca4ecc92ba1b35e2c34",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/same-document-transitions.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.4168227,
+    "ast_hash": "dbf417c1bb2ff49b724b52673f2130d2",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/scoped-component-transitions.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.416825,
+    "ast_hash": "aa468f98167576a66fbf5799ae6ff742",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/scroll-completion-effects.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.4168272,
+    "ast_hash": "9e7ff30627c12ad2109508f2af0e6b40",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/scroll-entry-exit-effects.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.416829,
+    "ast_hash": "8eb2502f85730877fce6d61075cb2e03",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/scroll-snap-realtime-feedback.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.4168313,
+    "ast_hash": "bba36683946adb943ff2b20a0f97c456",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/scroll-snap-state-sync.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.4168336,
+    "ast_hash": "e7a21d055d85ee3b55b62a24970f41fb",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/scroll-target-on-load.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.4168358,
+    "ast_hash": "1728f799fd460413372c46e085a540a8",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/scrollytelling.md": {
+    "mtime": 1795376561.2196631,
+    "seen": 1795405868.416838,
+    "ast_hash": "056d3a7c0f5f31d982e69b4e53f13d2a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/search-hidden-content.md": {
+    "mtime": 1795376561.2292645,
+    "seen": 1795405868.41684,
+    "ast_hash": "bb0bcbe6d112d9978252f84c170b54c5",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/sortable-table.md": {
+    "mtime": 1795376561.229367,
+    "seen": 1795405868.4168425,
+    "ast_hash": "a3f3cfa89f274eeac728032858ebf564",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/spatial-navigation.md": {
+    "mtime": 1795376561.2299154,
+    "seen": 1795405868.416845,
+    "ast_hash": "539dd1bd3ab58077fcff7b889dcaf9d6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/swipe-to-remove.md": {
+    "mtime": 1795376561.2299154,
+    "seen": 1795405868.4168475,
+    "ast_hash": "dce3b5c79aee6403881518b4f7b1c01c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-behaviors/swipe-to-reveal.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.4168494,
+    "ast_hash": "82bb84a6fae6832a16dea9721d632779",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/accordion.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.4168518,
+    "ast_hash": "cbee95ded28f8f39560a43dc088b882f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/app-menus.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.4168534,
+    "ast_hash": "b51b803f1bd0e1d2b80b365524420b00",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/breadcrumbs.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.4168556,
+    "ast_hash": "a727a30904873c0f387d0c83a3cc4222",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/card.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.416858,
+    "ast_hash": "e28997a4a9fa2a8aec4575c2ac1192b8",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/carousel.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.41686,
+    "ast_hash": "0639817c7ad10cd03a4ddee3ece327ea",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/checkbox.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.4168622,
+    "ast_hash": "a66162bba0d2b9a292b7b248b4c8dd4d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/copy-button.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.4168653,
+    "ast_hash": "6d3e80e5aced8f5faa2441e64917e7db",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/dark-mode-toggle.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.4168673,
+    "ast_hash": "5ab65fad613127f2682a8edc814c8688",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/dialog.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.4168696,
+    "ast_hash": "b009ec9eae57e2bf94841d2585b4e830",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/hovercard.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.416872,
+    "ast_hash": "3553a5ae4220f0c5e91d3aec1dbd229c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/menu.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.4168744,
+    "ast_hash": "960ca230fb1bcd00ed1cb1ed9766017c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/navbar.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.4168768,
+    "ast_hash": "812fd67a4185fcdb2ec6ffdcc57818dc",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/navigation-drawer.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.4168787,
+    "ast_hash": "dfd6db3a5a3ccb6bd6c476bae752574a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/persistent-app-tours.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.4168808,
+    "ast_hash": "e3482a5db262782f1c28a4fe3d3f1e1c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/persistent-toast-notifications.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.4168832,
+    "ast_hash": "77596a10aca66edc3b26ed2b88f96308",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/progress-ring.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.4168859,
+    "ast_hash": "93b4e694fd7c17950edd980344b7e538",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/progress.md": {
+    "mtime": 1795376561.2310202,
+    "seen": 1795405868.4168878,
+    "ast_hash": "d070be2bf891334aa1dcaa7e4f860ea2",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/scrollspy.md": {
+    "mtime": 1795376561.2400482,
+    "seen": 1795405868.4168901,
+    "ast_hash": "96292d2f4205f58a4c18ba1a525f80f1",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/spinner.md": {
+    "mtime": 1795376561.2401025,
+    "seen": 1795405868.4168925,
+    "ast_hash": "a8a6bceb129f6bf3dfb9c4ff4cd10cc1",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/stack-drill-down.md": {
+    "mtime": 1795376561.2412415,
+    "seen": 1795405868.416895,
+    "ast_hash": "a73d4ddac909e66aa1b19b62b96ef529",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/tabs.md": {
+    "mtime": 1795376561.2416983,
+    "seen": 1795405868.4168978,
+    "ast_hash": "dfa0aa30c41c294847f41297f06db170",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/ui-components/toolbar.md": {
+    "mtime": 1795376561.2416983,
+    "seen": 1795405868.4169002,
+    "ast_hash": "5781b9669826e90eb2847030c875d8ea",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/user-experience/content-first-noise-reduction.md": {
+    "mtime": 1795376561.2435272,
+    "seen": 1795405868.4169025,
+    "ast_hash": "71ae2587fc535ad181d47a8bdae45762",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/user-experience/form-factor-adaptation.md": {
+    "mtime": 1795376561.2436264,
+    "seen": 1795405868.4169052,
+    "ast_hash": "dedccbddc4d9f57832ac88e669472748",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/user-experience/natural-interactions.md": {
+    "mtime": 1795376561.2436264,
+    "seen": 1795405868.4169078,
+    "ast_hash": "f18c338db4b38c59cf79f026c7f00ac6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/adapt-scrollbar-to-contrast-preferences.md": {
+    "mtime": 1795376561.2436264,
+    "seen": 1795405868.41691,
+    "ast_hash": "bbd1fc71c5073da3ac8ce3745907d1e6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/apply-webgl-shaders.md": {
+    "mtime": 1795376561.2436264,
+    "seen": 1795405868.4169118,
+    "ast_hash": "9e82927040a9c3befea3d6d773c7cb27",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/browser-ui-theming.md": {
+    "mtime": 1795376561.2436264,
+    "seen": 1795405868.4169137,
+    "ast_hash": "8556e529dcad52fff15e9a1efde79ae6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/color.md": {
+    "mtime": 1795376561.2476969,
+    "seen": 1795405868.416916,
+    "ast_hash": "ba755c3613e453260893bc871932a253",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/complex-shapes.md": {
+    "mtime": 1795376561.2476969,
+    "seen": 1795405868.416918,
+    "ast_hash": "16879789e17579df1d3249c8fb2876a9",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/contrast-color.md": {
+    "mtime": 1795376561.2490256,
+    "seen": 1795405868.41692,
+    "ast_hash": "7c7fe8a7e3117f32bcd040828b3d0306",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/custom-text-decorations.md": {
+    "mtime": 1795376561.2490256,
+    "seen": 1795405868.416922,
+    "ast_hash": "40d705df07040b3efe804991d70f1256",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/customize-scrollbar-color-and-thickness.md": {
+    "mtime": 1795376561.2502882,
+    "seen": 1795405868.416924,
+    "ast_hash": "b8d09421d11733a6b8f5cda4bc64834b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/dark-mode.md": {
+    "mtime": 1795376561.2508914,
+    "seen": 1795405868.4169261,
+    "ast_hash": "4c198f0c4d0d9a05c027c39abcc8301d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/equal-width-text-lines.md": {
+    "mtime": 1795376561.2513533,
+    "seen": 1795405868.4169288,
+    "ast_hash": "9901b0f7eea8fa4c4761b065eb82c506",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/export-html-media-from-canvas.md": {
+    "mtime": 1795376561.2518501,
+    "seen": 1795405868.4169312,
+    "ast_hash": "d048e34a3d5582f3cbbaa38a673bd08c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/expose-canvas-content-to-browser-features.md": {
+    "mtime": 1795376561.2518501,
+    "seen": 1795405868.4169333,
+    "ast_hash": "4caa91ca8ec44c364a8a594ae151c7c4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/improve-text-layout-and-legibility.md": {
+    "mtime": 1795376561.2518501,
+    "seen": 1795405868.4169354,
+    "ast_hash": "74a89b4fdf1d81dac655302ae3f474ff",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/interactive-content-in-3d-scenes.md": {
+    "mtime": 1795376561.2518501,
+    "seen": 1795405868.4169383,
+    "ast_hash": "e0d4739d60e60b75f30fb97c216cb99f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/precise-text-alignment.md": {
+    "mtime": 1795376561.2518501,
+    "seen": 1795405868.4169407,
+    "ast_hash": "d4fc840d3da3315855dd8865f105d1a4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/shaped-cutouts.md": {
+    "mtime": 1795376561.2538445,
+    "seen": 1795405868.416943,
+    "ast_hash": "ea6d748139ce2eceda7c7dbef2df5749",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/soft-edge-content-fade.md": {
+    "mtime": 1795376561.2538445,
+    "seen": 1795405868.4169455,
+    "ast_hash": "414f0b4d4f65f9975beec44773a1a47b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/typography.md": {
+    "mtime": 1795376561.2538445,
+    "seen": 1795405868.4169471,
+    "ast_hash": "ee1d76d7117ad53b45b95aeb2ecba485",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/visual-effects.md": {
+    "mtime": 1795376561.2538445,
+    "seen": 1795405868.416949,
+    "ast_hash": "23e64954d4bfd9706c118ddeec83bd9e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/visually-stable-font-fallbacks.md": {
+    "mtime": 1795376561.2538445,
+    "seen": 1795405868.416951,
+    "ast_hash": "c403b150fcb8b3ff91bef4600bc3b01b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/visually-stable-mixed-fonts.md": {
+    "mtime": 1795376561.2538445,
+    "seen": 1795405868.4169533,
+    "ast_hash": "c54569aa3b69ad0c005e5eda296ab867",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/visual-design/visually-texture-content.md": {
+    "mtime": 1795376561.2538445,
+    "seen": 1795405868.4169552,
+    "ast_hash": "939337ff4108e3eee619f7271cb1f56a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/wasm/cpp-on-the-web.md": {
+    "mtime": 1795376561.2538445,
+    "seen": 1795405868.416957,
+    "ast_hash": "2d1a52ce928bfcbdca9c189a94e13707",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/webmcp/agentic-forms.md": {
+    "mtime": 1795376561.2538445,
+    "seen": 1795405868.416959,
+    "ast_hash": "875579985007ed9552f11a51749a057a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/webmcp/agentic-javascript-tools.md": {
+    "mtime": 1795376561.2608995,
+    "seen": 1795405868.4169612,
+    "ast_hash": "53715769a10322b3dfb5b2301a073dc5",
+    "semantic_hash": ""
+  },
+  ".agents/skills/modern-web-guidance/guides/webmcp/webmcp.md": {
+    "mtime": 1795376561.2614439,
+    "seen": 1795405868.4169636,
+    "ast_hash": "abe809c8f9d7a8b1d8984627b35cbfc2",
+    "semantic_hash": ""
+  },
+  "apps/frontend/index.html": {
+    "mtime": 1795340765.5111375,
+    "seen": 1795405868.4172025,
+    "ast_hash": "3a85f2a068825b1dd51d4f1a1d35e12c",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20261122_104826_97cd37f8_how_does_document_upload_and_concurrency_work.md": {
+    "mtime": 1795344506.5092645,
+    "seen": 1795405868.4178674,
+    "ast_hash": "99c284ccddac044b829c1841b342fd3b",
+    "semantic_hash": ""
+  },
+  "apps/frontend/src/assets/upload-icon.png": {
+    "mtime": 1795378938.1352723,
+    "seen": 1795405868.4178708,
+    "ast_hash": "d16a2d625cb5a38def4ada9586427f64",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1795342432.5328536,
+    "seen": 1795405868.4178734,
+    "ast_hash": "b64361af9ace08a2b702971ee9af99b1",
+    "semantic_hash": ""
+  }
+}

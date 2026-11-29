@@ -19,6 +19,11 @@ const PAGE_SIZE = 5;
 const MAX_BYTES = 5 * 1024 * 1024;
 const TWO_MINUTES_MS = 2 * 60 * 1000;
 const BUSY_MSG = 'Another document is currently being processed. Please wait for it to complete.';
+const MIME_BY_EXT: Record<string, string> = {
+  pdf: 'application/pdf',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  txt: 'text/plain',
+};
 
 export const DocumentsPage: React.FC<DocumentsPageProps> = ({
   searchTerm,
@@ -164,13 +169,14 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
     }
 
     let uploadDocId = '';
+    const resolvedMimeType = file.type || MIME_BY_EXT[ext] || 'application/octet-stream';
     try {
       // 1. Request presigned upload URL from backend
       const uploadRes = await apiRequest<RequestUploadResponse>('/documents/request-upload', {
         method: 'POST',
         body: JSON.stringify({
           filename: file.name,
-          mimeType: file.type || (ext === 'pdf' ? 'application/pdf' : 'application/octet-stream'),
+          mimeType: resolvedMimeType,
           sizeBytes: file.size,
         }),
       });
@@ -182,7 +188,7 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
         userId: 'current',
         filename: file.name,
         filePath: uploadRes.filePath,
-        mimeType: file.type || 'application/octet-stream',
+        mimeType: resolvedMimeType,
         sizeBytes: file.size,
         status: 'UPLOADING',
         pct: 0,
@@ -249,7 +255,7 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
       };
 
       xhr.open('PUT', uploadRes.signedUrl);
-      xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+      xhr.setRequestHeader('Content-Type', resolvedMimeType);
       xhr.send(file);
     } catch (err) {
       showToastRef.current(err instanceof Error ? err.message : 'Upload initialization failed', 'err');
@@ -306,8 +312,8 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
         `/documents/${doc.id}/url`
       );
       setPreviewDoc({
-        filename: doc.filename,
-        mimeType: doc.mimeType,
+        filename: res.filename || doc.filename,
+        mimeType: res.mimeType || doc.mimeType,
         url: res.url,
       });
     } catch (err) {

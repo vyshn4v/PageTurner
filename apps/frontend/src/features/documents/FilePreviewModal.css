@@ -30,6 +30,42 @@
   background: #fff;
 }
 
+.docx-preview-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--panel-head);
+  position: relative;
+}
+
+.docx-preview-scroll .docx-preview-wrapper {
+  background: var(--panel-head);
+  padding: 12px;
+  width: max-content;
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.docx-preview-scroll .docx-preview-wrapper > section.docx-preview {
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(7, 7, 43, 0.1);
+  margin-bottom: 16px;
+}
+
+.docx-preview-scroll .docx-preview-wrapper > section.docx-preview:last-child {
+  margin-bottom: 0;
+}
+
+.docx-preview-status {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .m-note {
   padding: 48px 24px;
   text-align: center;
@@ -68,5 +104,13 @@
 @media (min-width: 761px) {
   .modal-open-tab span {
     display: inline;
+  }
+
+  .docx-preview-scroll .docx-preview-wrapper {
+    padding: 24px;
+  }
+
+  .docx-preview-scroll .docx-preview-wrapper > section.docx-preview {
+    margin-bottom: 24px;
   }
 }
